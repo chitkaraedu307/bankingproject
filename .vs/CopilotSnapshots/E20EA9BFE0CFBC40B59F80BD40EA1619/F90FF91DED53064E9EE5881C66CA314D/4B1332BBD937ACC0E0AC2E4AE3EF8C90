@@ -1,0 +1,536 @@
+﻿<!--@{
+    ViewBag.Title = "Manager Dashboard";
+}
+
+<style>
+    /* Local styles for inline logo (keeps everything self-contained) */
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1rem;
+    }
+
+        .brand svg {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+        }
+
+        .brand .title {
+            font-size: 1.25rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .brand .subtitle {
+            color: #6c757d;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 2px;
+        }
+</style>
+
+<div class="container py-5">-->
+<!-- Inline SVG logo + App name (no external image required) -->
+<!--<div class="brand" role="img" aria-label="BankManager logo">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="false" focusable="false">
+        <title>BankManager</title>
+        <desc>Simple bank building icon</desc>-->
+<!-- Roof -->
+<!--<polygon points="32,6 4,22 60,22" fill="#0d6efd" />-->
+<!-- Building body -->
+<!--<rect x="10" y="22" width="44" height="32" rx="2" ry="2" fill="#ffffff" stroke="#0d6efd" stroke-width="2" />-->
+<!-- Columns -->
+<!--<rect x="16" y="28" width="6" height="20" fill="#0d6efd" />
+<rect x="29" y="28" width="6" height="20" fill="#0d6efd" />
+<rect x="42" y="28" width="6" height="20" fill="#0d6efd" />-->
+<!-- Door -->
+<!--<rect x="28" y="36" width="8" height="14" fill="#6c757d" />-->
+<!-- Base line -->
+<!--<rect x="4" y="54" width="56" height="4" fill="#0d6efd" />
+    </svg>
+
+    <div>
+        <h1 class="title mb-0">BankManager</h1>
+        <span class="subtitle">2025 — My ASP.NET Application</span>
+    </div>
+</div>
+
+<div class="card shadow-lg p-4">
+    <h2 class="text-center text-primary mb-4">Manager Dashboard</h2>
+
+    <p class="text-center mb-4">
+        Welcome, <strong>@ViewBag.User</strong>
+    </p>
+
+    <div class="d-flex justify-content-center gap-3 mb-4">
+        <a href="@Url.Action("Customers", "Manager")" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-people"></i> Manage Customers
+        </a>
+        <a href="@Url.Action("OpenAccount", "Manager")" class="btn btn-outline-success btn-lg">
+            <i class="bi bi-bank"></i> Open Account
+        </a>
+        <a href="@Url.Action("ManageAccounts", "Manager")" class="btn btn-outline-secondary btn-lg">
+            <i class="bi bi-list"></i> Manage Accounts
+        </a>
+        <a href="@Url.Action("Index", "Login")" class="btn btn-outline-danger btn-lg">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>-->
+<!-- Dashboard Stats -->
+<!--<div class="row text-center mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card border-info shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-info">Customers</h5>
+                <h3>@ViewBag.TotalCustomers</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-success shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-success">Accounts</h5>
+                <h3>@ViewBag.TotalAccounts</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-warning shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-warning">Loans</h5>
+                <h3>@ViewBag.TotalLoans</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card border-primary shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Employees</h5>
+                <h3>@(ViewBag.Employees != null ? ((IEnumerable<object>)ViewBag.Employees).Count() : 0)</h3>
+            </div>
+        </div>
+    </div>
+</div>-->
+<!-- Manage Employees (kept table; add-customer action moved to top of panel) -->
+<!--<div class="card border-primary shadow-sm mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Manage Employees</h5>
+                <div>
+                    <a href="@Url.Action("Add", "Customer")" class="btn btn-sm btn-light">Add Customer</a>
+</div>
+            </div>
+            <div class="card-body">
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-info">@TempData["Message"]</div>
+                }
+
+                <h6 class="fw-bold mt-0 mb-3">Existing Employees</h6>
+                <table class="table table-striped table-bordered">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Emp ID</th>
+                            <th>Name</th>
+                            <th>PAN</th>
+                            <th>Dept ID</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Employees != null && ((IEnumerable<object>)ViewBag.Employees).Any())
+                        {
+                            foreach (var emp in ViewBag.Employees)
+                            {
+                                <tr>
+                                    <td>@emp.EmpId</td>
+                                    <td>@emp.EmployeeName</td>
+                                    <td>@emp.Pan</td>
+                                    <td>@emp.DeptId</td>
+                                    <td>
+                                        @using (Html.BeginForm("RemoveEmployee", "Manager", FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="empId" value="@emp.EmpId" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No employees found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>-->
+<!-- Customers Management -->
+<!--<div class="card border-secondary shadow-sm mb-4">
+    <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">Manage Customers</h5>
+    </div>
+    <div class="card-body">
+        @if (ViewBag.Customers != null && ((IEnumerable<BankApp.DAL.Customer>)ViewBag.Customers).Any())
+        {
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>DOB</th>
+                        <th>PAN</th>
+                        <th>Phone</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in (IEnumerable<BankApp.DAL.Customer>)ViewBag.Customers)
+                    {
+                        var custId = (c.CustId ?? string.Empty).Replace("\u00A0", " ").Trim();
+                        <tr>
+                            <td>@custId</td>
+                            <td>@c.CustName</td>
+                            <td>@c.DOB.ToShortDateString()</td>
+                            <td>@c.Pan</td>
+                            <td>@c.PhoneNumber</td>
+                            <td class="text-center">
+                                @Html.ActionLink("Edit", "Edit", "Customer", new { id = custId }, new { @class = "btn btn-sm btn-info" })
+                                @using (Html.BeginForm("Delete", "Customer", FormMethod.Post, new { @class = "d-inline" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@custId" />
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this customer?')">Delete</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="text-center text-muted">No customers available.</div>
+        }
+    </div>
+</div>-->
+<!-- Recent Activities -->
+<!--<div class="row">
+            <div class="col-md-6">
+                <div class="card border-secondary mb-4">
+                    <div class="card-header bg-secondary text-white">Recent Customers</div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            @foreach (var c in ViewBag.RecentCustomers)
+                            {
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>@c.CustName</span>
+                                    <span class="text-muted small">@c.CustId</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card border-secondary mb-4">
+                    <div class="card-header bg-secondary text-white">Recent Transactions</div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            @foreach (var t in ViewBag.RecentTransactions)
+                            {
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>@t.TransactionType - ₹@t.Amount</span>
+                                    <span class="text-muted small">@t.TransactionDate.ToShortDateString()</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-muted mt-3">
+            <p>More features coming soon — Account Approvals & Reports</p>
+        </div>
+    </div>
+</div>-->
+
+@{
+    ViewBag.Title = "Manager Dashboard";
+}
+
+<style>
+    /* Local styles for inline logo (keeps everything self-contained) */
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1rem;
+    }
+
+        .brand svg {
+            width: 56px;
+            height: 56px;
+            flex: 0 0 56px;
+        }
+
+        .brand .title {
+            font-size: 1.25rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .brand .subtitle {
+            color: #6c757d;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 2px;
+        }
+</style>
+
+<div class="container py-5">
+    <!-- Inline SVG logo + App name (no external image required) -->
+    <div class="brand" role="img" aria-label="BankManager logo">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="false" focusable="false">
+            <title>BankManager</title>
+            <desc>Simple bank building icon</desc>
+            <!-- Roof -->
+            <polygon points="32,6 4,22 60,22" fill="#0d6efd" />
+            <!-- Building body -->
+            <rect x="10" y="22" width="44" height="32" rx="2" ry="2" fill="#ffffff" stroke="#0d6efd" stroke-width="2" />
+            <!-- Columns -->
+            <rect x="16" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="29" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="42" y="28" width="6" height="20" fill="#0d6efd" />
+            <!-- Door -->
+            <rect x="28" y="36" width="8" height="14" fill="#6c757d" />
+            <!-- Base line -->
+            <rect x="4" y="54" width="56" height="4" fill="#0d6efd" />
+        </svg>
+
+        <div>
+            <h1 class="title mb-0">BankManager</h1>
+            <span class="subtitle">2025 — My ASP.NET Application</span>
+        </div>
+    </div>
+
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center text-primary mb-4">Manager Dashboard</h2>
+
+        <p class="text-center mb-4">
+            Welcome, <strong>@ViewBag.User</strong>
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 mb-4">
+            <a href="@Url.Action("Customers", "Manager")" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-people"></i> Manage Customers
+            </a>
+            <a href="@Url.Action("AddEmployee", "Manager")" class="btn btn-outline-info btn-lg">
+                <i class="bi bi-person-plus"></i> Add Employee
+            </a>
+            <a href="@Url.Action("Add", "Customer")" class="btn btn-outline-success btn-lg">
+                <i class="bi bi-person"></i> Add Customer
+            </a>
+            <a href="@Url.Action("OpenAccount", "Manager")" class="btn btn-outline-success btn-lg">
+                <i class="bi bi-bank"></i> Open Account
+            </a>
+            <a href="@Url.Action("ManageAccounts", "Manager")" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-list"></i> Manage Accounts
+            </a>
+            <a href="@Url.Action("DepositWithdraw", "Manager")" class="btn btn-outline-warning btn-lg">
+                <i class="bi bi-cash-stack"></i> Deposit/Withdraw
+            </a>
+            <a href="@Url.Action("Transactions", "Manager")" class="btn btn-outline-info btn-lg">
+                <i class="bi bi-receipt"></i> Transactions
+            </a>
+            <a href="@Url.Action("Index", "Login")" class="btn btn-outline-danger btn-lg">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+        </div>
+
+        <!-- Dashboard Stats -->
+        <div class="row text-center mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card border-info shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">Customers</h5>
+                        <h3>@ViewBag.TotalCustomers</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card border-success shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Accounts</h5>
+                        <h3>@ViewBag.TotalAccounts</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card border-warning shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-warning">Loans</h5>
+                        <h3>@ViewBag.TotalLoans</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card border-primary shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Employees</h5>
+                        <h3>@(ViewBag.Employees != null ? ((IEnumerable<object>)ViewBag.Employees).Count() : 0)</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Employees -->
+        <div class="card border-primary shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Manage Employees</h5>
+            </div>
+            <div class="card-body">
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-info">@TempData["Message"]</div>
+                }
+
+                <h6 class="fw-bold mt-0 mb-3">Existing Employees</h6>
+                <table class="table table-striped table-bordered">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Emp ID</th>
+                            <th>Name</th>
+                            <th>PAN</th>
+                            <th>Dept ID</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.Employees != null && ((IEnumerable<object>)ViewBag.Employees).Any())
+                        {
+                            foreach (var emp in ViewBag.Employees)
+                            {
+                                <tr>
+                                    <td>@emp.EmpId</td>
+                                    <td>@emp.EmployeeName</td>
+                                    <td>@emp.Pan</td>
+                                    <td>@emp.DeptId</td>
+                                    <td>
+                                        @using (Html.BeginForm("RemoveEmployee", "Manager", FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="empId" value="@emp.EmpId" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No employees found.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Customers Management -->
+        <div class="card border-secondary shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0">Manage Customers</h5>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Customers != null && ((IEnumerable<BankApp.DAL.Customer>)ViewBag.Customers).Any())
+                {
+                    <table class="table table-striped table-bordered">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>DOB</th>
+                                <th>PAN</th>
+                                <th>Phone</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var c in (IEnumerable<BankApp.DAL.Customer>)ViewBag.Customers)
+                            {
+                                var custId = (c.CustId ?? string.Empty).Replace("\u00A0", " ").Trim();
+                                <tr>
+                                    <td>@custId</td>
+                                    <td>@c.CustName</td>
+                                    <td>@c.DOB.ToShortDateString()</td>
+                                    <td>@c.Pan</td>
+                                    <td>@c.PhoneNumber</td>
+                                    <td class="text-center">
+                                        @Html.ActionLink("Edit", "Edit", "Customer", new { id = custId }, new { @class = "btn btn-sm btn-info" })
+                                        @using (Html.BeginForm("Delete", "Customer", FormMethod.Post, new { @class = "d-inline" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@custId" />
+                                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this customer?')">Delete</button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <div class="text-center text-muted">No customers available.</div>
+                }
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card border-secondary mb-4">
+                    <div class="card-header bg-secondary text-white">Recent Customers</div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            @foreach (var c in ViewBag.RecentCustomers)
+                            {
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>@c.CustName</span>
+                                    <span class="text-muted small">@c.CustId</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card border-secondary mb-4">
+                    <div class="card-header bg-secondary text-white">Recent Transactions</div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            @foreach (var t in ViewBag.RecentTransactions)
+                            {
+                                <li class="list-group-item d-flex justify-content-between">
+                                    <span>@t.TransactionType - ₹@t.Amount</span>
+                                    <span class="text-muted small">@t.TransactionDate.ToShortDateString()</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+</div>

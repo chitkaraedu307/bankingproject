@@ -1,0 +1,115 @@
+﻿@model IEnumerable<BankApp.UI.Models.AccountCloseViewModel>
+@{
+    ViewBag.Title = "Close Account";
+}
+
+<div class="container py-4">
+    <h3 class="mb-4">
+        <i class="bi bi-x-circle"></i> Close Account
+    </h3>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <i class="bi bi-info-circle"></i> <strong>@TempData["Message"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>Account ID</th>
+                    <th>Type</th>
+                    <th>Customer</th>
+                    <th>PAN</th>
+                    <th>Open Date</th>
+                    <th>Account Details</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var vm in Model)
+                    {
+                        var a = vm.Account;
+                        var cust = vm.Customer;
+                        <tr>
+                            <td><strong>@a.AccountID</strong></td>
+                            <td>@vm.AccountTypeDisplay</td>
+                            <td>@(cust != null ? cust.CustName : "-")</td>
+                            <td>@(cust != null ? (cust.Pan ?? "-") : "-")</td>
+                            <td>@a.OpenDate.ToString("dd-MMM-yyyy")</td>
+                            <td>
+                                @if (vm.SavingsBalance.HasValue)
+                                {
+                                    <div class="small">
+                                        <strong>Current Balance:</strong> <span class="text-success">₹@string.Format("{0:N2}", vm.SavingsBalance.Value)</span>
+                                    </div>
+                                }
+                                @if (vm.FDAmount.HasValue)
+                                {
+                                    <div class="small">
+                                        <strong>Principal:</strong> ₹@string.Format("{0:N2}", vm.FDAmount.Value)<br />
+                                        <strong>ROI:</strong> @vm.FDROI%<br />
+                                        <strong>Maturity Amount:</strong> <span class="text-success">₹@string.Format("{0:N2}", vm.FDMaturityAmount ?? vm.FDAmount.Value)</span><br />
+                                        <strong>Maturity Date:</strong> @(vm.FDEndDate?.ToString("dd-MMM-yyyy"))<br />
+                                        @if (vm.FDRemainingDays.HasValue && vm.FDRemainingDays.Value > 0)
+                                        {
+                                            <span class="badge bg-warning text-dark">@vm.FDRemainingDays days remaining</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success">Matured</span>
+                                        }
+                                    </div>
+                                }
+                                @if (vm.LoanAmount.HasValue)
+                                {
+                                    <div class="small">
+                                        <strong>Loan Amount:</strong> ₹@string.Format("{0:N2}", vm.LoanAmount.Value)<br />
+                                        <strong>ROI:</strong> @vm.LoanROI%<br />
+                                        <strong>EMI:</strong> ₹@string.Format("{0:N2}", vm.LoanEMI ?? 0)<br />
+                                        <strong>Total EMIs:</strong> @vm.LoanTenureMonths<br />
+                                        <strong>Pending EMIs:</strong> <span class="text-danger">@(vm.LoanRemainingEMIs ?? 0)</span><br />
+                                        <strong>Outstanding:</strong> <span class="text-danger">₹@string.Format("{0:N2}", vm.LoanOutstanding ?? 0)</span>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                @using (Html.BeginForm("CloseAccount", "Employee", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="accountId" value="@a.AccountID" />
+                                    <button type="submit" class="btn btn-danger btn-sm" 
+                                            onclick="return confirm('Are you sure you want to close account @a.AccountID?\n\n@(vm.SavingsBalance.HasValue ? "Current Balance: ₹" + string.Format("{0:N2}", vm.SavingsBalance.Value) : "")@(vm.FDAmount.HasValue ? "FD Amount: ₹" + string.Format("{0:N2}", vm.FDAmount.Value) : "")@(vm.LoanOutstanding.HasValue && vm.LoanOutstanding.Value > 0 ? "Outstanding: ₹" + string.Format("{0:N2}", vm.LoanOutstanding.Value) : "")')">
+                                        Close Account
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="7" class="text-center text-muted">No open accounts found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mt-3">
+        <a href="@Url.Action("Dashboard", "Employee")" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+</div>
+
+<style>
+    .table td {
+        vertical-align: middle;
+    }
+    .small {
+        line-height: 1.6;
+    }
+</style>

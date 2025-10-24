@@ -1,0 +1,292 @@
+﻿@model IEnumerable<BankApp.DAL.SavingsTransaction>
+@{
+    ViewBag.Title = "My Transactions";
+}
+
+@Html.Partial("_CustomerNav")
+
+<div class="container py-5">
+    <div class="card border-0 shadow">
+        <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <h4 class="mb-0"><i class="bi bi-receipt"></i> Transaction History</h4>
+        </div>
+        <div class="card-body p-4">
+            <!-- Filter Section -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Account</label>
+                    <select id="accountFilter" class="form-select" onchange="filterTransactions()">
+                        <option value="">All Accounts</option>
+                        @if (ViewBag.Accounts != null)
+                        {
+                            foreach (var account in ViewBag.Accounts)
+                            {
+                                <option value="@account.AccountID">@account.AccountID - @account.AccountType</option>
+                            }
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Transaction Type</label>
+                    <select id="typeFilter" class="form-select" onchange="filterTransactions()">
+                        <option value="">All Types</option>
+                        <option value="DEPOSIT">Deposits</option>
+                        <option value="WITHDRAW">Withdrawals</option>
+                        <option value="TRANSFER">Transfers</option>
+                        <option value="EMI">EMI Payments</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">From Date</label>
+                    <input type="date" id="fromDate" class="form-control" onchange="filterTransactions()" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">&nbsp;</label>
+                    <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                        <i class="bi bi-x-circle"></i> Clear
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card bg-success text-white h-100">
+                        <div class="card-body text-center">
+                            <h6 class="mb-2">Total Credits</h6>
+                            <h4 class="mb-0">?<span id="totalCredits">@string.Format("{0:N2}", ViewBag.TotalCredits ?? 0)</span></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-danger text-white h-100">
+                        <div class="card-body text-center">
+                            <h6 class="mb-2">Total Debits</h6>
+                            <h4 class="mb-0">?<span id="totalDebits">@string.Format("{0:N2}", ViewBag.TotalDebits ?? 0)</span></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-info text-white h-100">
+                        <div class="card-body text-center">
+                            <h6 class="mb-2">Net Amount</h6>
+                            <h4 class="mb-0">?<span id="netAmount">@string.Format("{0:N2}", (ViewBag.TotalCredits ?? 0) - (ViewBag.TotalDebits ?? 0))</span></h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white h-100">
+                        <div class="card-body text-center">
+                            <h6 class="mb-2">Total Transactions</h6>
+                            <h4 class="mb-0"><span id="totalCount">@(Model?.Count() ?? 0)</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Table -->
+            <div class="table-responsive">
+                <table class="table table-hover" id="transactionsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Description</th>
+                            <th class="text-end">Debit</th>
+                            <th class="text-end">Credit</th>
+                            <th class="text-end">Account</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var tx in Model)
+                            {
+                                var isCredit = tx.TransactionType != null && (tx.TransactionType.ToUpper().Contains("DEPOSIT") || tx.TransactionType.ToUpper().Contains("CREDIT"));
+                                var icon = isCredit ? "arrow-down-circle text-success" : "arrow-up-circle text-danger";
+                                var txDate = tx.TransactionDate ?? DateTime.Now;  // Handle nullable DateTime
+                                
+                                <tr class="transaction-row" data-type="@tx.TransactionType" data-account="@tx.SBAccountID" data-date="@txDate.ToString("yyyy-MM-dd")">
+                                    <td>
+                                        <div class="fw-semibold">@txDate.ToString("dd MMM yyyy")</div>
+                                        <small class="text-muted">@txDate.ToString("hh:mm tt")</small>
+                                    </td>
+                                    <td>
+                                        <code class="text-muted">@tx.TransactionId</code>
+                                    </td>
+                                    <td>
+                                        <i class="bi bi-@icon me-1"></i>
+                                        <span class="badge bg-@(isCredit ? "success" : "danger")">
+                                            @tx.TransactionType
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(tx.Remarks))
+                                        {
+                                            <span>@tx.Remarks</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">@tx.TransactionType transaction</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        @if (!isCredit)
+                                        {
+                                            <span class="text-danger fw-bold">₹@string.Format("{0:N2}", tx.Amount ?? 0)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        @if (isCredit)
+                                        {
+                                            <span class="text-success fw-bold">₹@string.Format("{0:N2}", tx.Amount ?? 0)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td class="text-end fw-bold">
+                                        <code class="text-muted">@tx.SBAccountID</code>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-success">Completed</span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-5">
+                                    <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                                    <p class="mt-3">No transactions found</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Export Options -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <div>
+                    <small class="text-muted">Showing <span id="visibleCount">@(Model?.Count() ?? 0)</span> of <span id="totalTransactions">@(Model?.Count() ?? 0)</span> transactions</small>
+                </div>
+                <div>
+                    <button class="btn btn-outline-primary" onclick="downloadPDF()">
+                        <i class="bi bi-file-pdf"></i> Download PDF
+                    </button>
+                    <button class="btn btn-outline-success" onclick="downloadExcel()">
+                        <i class="bi bi-file-excel"></i> Download Excel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterTransactions() {
+        const accountFilter = document.getElementById('accountFilter').value.toUpperCase();
+        const typeFilter = document.getElementById('typeFilter').value.toUpperCase();
+        const fromDate = document.getElementById('fromDate').value;
+        
+        const rows = document.querySelectorAll('.transaction-row');
+        let visibleCount = 0;
+        let credits = 0;
+        let debits = 0;
+        
+        rows.forEach(row => {
+            const account = row.getAttribute('data-account') || '';
+            const type = row.getAttribute('data-type') || '';
+            const date = row.getAttribute('data-date') || '';
+            
+            let show = true;
+            
+            if (accountFilter && !account.toUpperCase().includes(accountFilter)) {
+                show = false;
+            }
+            
+            if (typeFilter && !type.toUpperCase().includes(typeFilter)) {
+                show = false;
+            }
+            
+            if (fromDate && date < fromDate) {
+                show = false;
+            }
+            
+            if (show) {
+                row.style.display = '';
+                visibleCount++;
+                
+                // Calculate totals
+                const creditCell = row.querySelectorAll('td')[5];
+                const debitCell = row.querySelectorAll('td')[4];
+                
+                const creditText = creditCell.textContent.replace(/[?,]/g, '').trim();
+                const debitText = debitCell.textContent.replace(/[?,]/g, '').trim();
+                
+                if (creditText !== '-') {
+                    credits += parseFloat(creditText) || 0;
+                }
+                if (debitText !== '-') {
+                    debits += parseFloat(debitText) || 0;
+                }
+            } else {
+                row.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('visibleCount').textContent = visibleCount;
+        document.getElementById('totalCredits').textContent = credits.toFixed(2);
+        document.getElementById('totalDebits').textContent = debits.toFixed(2);
+        document.getElementById('netAmount').textContent = (credits - debits).toFixed(2);
+        document.getElementById('totalCount').textContent = visibleCount;
+    }
+    
+    function clearFilters() {
+        document.getElementById('accountFilter').value = '';
+        document.getElementById('typeFilter').value = '';
+        document.getElementById('fromDate').value = '';
+        filterTransactions();
+    }
+    
+    function downloadPDF() {
+        alert('PDF download functionality will be implemented with a server-side PDF generator.');
+    }
+    
+    function downloadExcel() {
+        alert('Excel download functionality will be implemented with a server-side Excel generator.');
+    }
+</script>
+
+<style>
+    .card {
+        border-radius: 15px;
+    }
+    .table thead th {
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 0.5px;
+    }
+    .table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+    .table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    code {
+        font-size: 0.85rem;
+        padding: 0.25rem 0.5rem;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+    }
+</style>

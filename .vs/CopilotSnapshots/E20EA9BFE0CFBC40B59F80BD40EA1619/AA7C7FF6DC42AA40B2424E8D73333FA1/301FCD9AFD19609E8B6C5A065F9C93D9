@@ -1,0 +1,251 @@
+﻿@{
+    ViewBag.Title = "Pay EMI";
+}
+
+@Html.Partial("_CustomerNav")
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <h4 class="mb-0"><i class="bi bi-credit-card"></i> Pay Loan EMI</h4>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <strong>@TempData["Message"]</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <!-- My Loans Section -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-12">
+                            <h5 class="border-bottom pb-2"><i class="bi bi-list-ul"></i> My Active Loans</h5>
+                        </div>
+                        
+                        @if (ViewBag.Loans != null && ((IEnumerable<dynamic>)ViewBag.Loans).Any())
+                        {
+                            foreach (var loan in ViewBag.Loans)
+                            {
+                                var loanAccount = loan.LoanAccount;
+                                var emiAmount = loanAccount.EMI ?? 0;
+                                var totalAmount = loanAccount.LoanAmount ?? 0;
+                                
+                                // Get paid amount from ViewBag
+                                var paidAmount = ((Dictionary<string, decimal>)ViewBag.LoanPaidAmounts).ContainsKey(loan.AccountID) 
+                                    ? ((Dictionary<string, decimal>)ViewBag.LoanPaidAmounts)[loan.AccountID] 
+                                    : 0;
+                                
+                                var outstanding = totalAmount - paidAmount;
+                                var tenure = loanAccount.Tenure ?? 0;
+                                var roi = loanAccount.LoanROI ?? 0;
+                                
+                                <div class="col-md-6">
+                                    <div class="card border-warning h-100">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                                <div>
+                                                    <h5 class="card-title text-warning">
+                                                        <i class="bi bi-cash-coin"></i> @loan.AccountID
+                                                    </h5>
+                                                    <p class="text-muted mb-0">Loan Account</p>
+                                                </div>
+                                                <span class="badge bg-success">Active</span>
+                                            </div>
+                                            
+                                            <div class="row g-2 mb-3">
+                                                <div class="col-6">
+                                                    <small class="text-muted d-block">Loan Amount</small>
+                                                    <strong>₹@string.Format("{0:N2}", totalAmount)</strong>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted d-block">EMI Amount</small>
+                                                    <strong class="text-danger">₹@string.Format("{0:N2}", emiAmount)</strong>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted d-block">Paid Amount</small>
+                                                    <strong class="text-success">₹@string.Format("{0:N2}", paidAmount)</strong>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted d-block">Outstanding</small>
+                                                    <strong class="text-warning">₹@string.Format("{0:N2}", outstanding)</strong>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted d-block">Tenure</small>
+                                                    <strong>@tenure months</strong>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted d-block">Interest Rate</small>
+                                                    <strong>@string.Format("{0:N2}", roi)%</strong>
+                                                </div>
+                                            </div>
+
+                                            <div class="progress mb-2" style="height: 8px;">
+                                                @{
+                                                    var progressPercent = totalAmount > 0 ? (paidAmount / totalAmount) * 100 : 0;
+                                                }
+                                                <div class="progress-bar bg-success" role="progressbar" 
+                                                     style="width: @progressPercent%" 
+                                                     aria-valuenow="@progressPercent" aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <small class="text-muted">@string.Format("{0:N1}", progressPercent)% Paid</small>
+
+                                            <button type="button" class="btn btn-warning w-100 mt-3" 
+                                                    onclick="selectLoan('@loan.AccountID', @emiAmount, @outstanding)">
+                                                <i class="bi bi-credit-card"></i> Pay EMI
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle"></i> You don't have any active loans.
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Payment Form -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3"><i class="bi bi-cash-stack"></i> Make Payment</h5>
+                                    
+                                    @using (Html.BeginForm("PayEMI", "Customer", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        
+                                        <div class="row g-3">
+                                            <div class="col-md-4">
+                                                <label class="form-label">Loan Account <span class="text-danger">*</span></label>
+                                                <input type="text" id="loanAccountId" name="loanAccountId" 
+                                                       class="form-control form-control-lg" placeholder="Select loan from above" required readonly />
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">Payment From <span class="text-danger">*</span></label>
+                                                <input type="text" name="savingsAccountId" class="form-control form-control-lg" 
+                                                       value="@ViewBag.SavingsAccountId" readonly required />
+                                                <div class="form-text">Balance: ₹@string.Format("{0:N2}", ViewBag.SavingsBalance ?? 0)</div>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label class="form-label">EMI Amount <span class="text-danger">*</span></label>
+                                                <div class="input-group input-group-lg">
+                                                    <span class="input-group-text">₹</span>
+                                                    <input type="number" id="emiAmount" name="amount" class="form-control" 
+                                                           placeholder="0.00" step="0.01" min="1" readonly required />
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="alert alert-info mb-0">
+                                                    <i class="bi bi-info-circle"></i> <strong>Note:</strong> EMI amount is fixed. Payment will be deducted from your savings account instantly.
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12">
+                                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                                    <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-lg btn-outline-secondary">
+                                                        <i class="bi bi-x-circle"></i> Cancel
+                                                    </a>
+                                                    <button type="submit" class="btn btn-lg btn-danger" id="payButton" disabled>
+                                                        <i class="bi bi-credit-card"></i> Pay EMI Now
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment History -->
+            <div class="card border-0 shadow mt-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent EMI Payments</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentEMIPayments != null && ((IEnumerable<dynamic>)ViewBag.RecentEMIPayments).Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Loan Account</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var payment in ((IEnumerable<dynamic>)ViewBag.RecentEMIPayments).Take(10))
+                                    {
+                                        <tr>
+                                            <td>@((DateTime)payment.EmiDate).ToString("dd MMM yyyy, hh:mm tt")</td>
+                                            <td>@payment.LoanAccountID</td>
+                                            <td class="text-success fw-bold">₹@string.Format("{0:N2}", payment.Amount)</td>
+                                            <td><span class="badge bg-success">Paid</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center py-3 mb-0">No recent EMI payments</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function selectLoan(loanId, emiAmount, outstanding) {
+        document.getElementById('loanAccountId').value = loanId;
+        document.getElementById('emiAmount').value = emiAmount.toFixed(2);
+        document.getElementById('payButton').disabled = false;
+        
+        // Scroll to payment form
+        document.querySelector('.card.bg-light').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Form validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+
+<style>
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+</style>

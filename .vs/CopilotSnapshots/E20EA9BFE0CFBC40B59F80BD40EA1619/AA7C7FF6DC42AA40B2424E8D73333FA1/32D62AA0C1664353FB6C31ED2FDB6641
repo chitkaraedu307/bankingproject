@@ -1,0 +1,549 @@
+﻿using BankApp.BLL;
+using BankApp.DAL;
+using System.Web.Mvc;
+using System.Linq;
+using System;
+using System.Data.Entity;
+using System.Collections.Generic;
+
+namespace BankApp.UI.Controllers
+{
+    public class CustomerController : Controller
+    {
+        private readonly CustomerManager manager = new CustomerManager();
+        private readonly BankDBEntities1 db = new BankDBEntities1();
+
+        public ActionResult Dashboard()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            ViewBag.User = Session["UserName"];
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+
+            if (!string.IsNullOrEmpty(customerId))
+            {
+                // Get all accounts for this customer
+                var accounts = db.Accounts
+                    .Include(a => a.SavingsAccount)
+                    .Include(a => a.FixedDepositAccount)
+                    .Include(a => a.LoanAccount)
+                    .Where(a => a.CustomerID.Trim() == customerId && a.Status == "OPEN")
+                    .ToList();
+
+                ViewBag.Accounts = accounts;
+
+                // Calculate total balance
+                decimal totalBalance = 0;
+                decimal savingsBalance = 0;
+                decimal totalFD = 0;
+                decimal totalLoanOutstanding = 0;
+                int fdCount = 0;
+                int loanCount = 0;
+                string savingsAccountId = null;
+
+                foreach (var acc in accounts)
+                {
+                    if (acc.AccountType != null && acc.AccountType.Contains("SAVING") && acc.SavingsAccount != null)
+                    {
+                        savingsBalance = acc.SavingsAccount.Balance ?? 0;
+                        totalBalance += savingsBalance;
+                        savingsAccountId = acc.AccountID;
+                    }
+                    else if (acc.AccountType != null && acc.AccountType.Contains("FIXED") && acc.FixedDepositAccount != null)
+                    {
+                        var fdAmount = acc.FixedDepositAccount.Amount ?? 0;
+                        totalFD += fdAmount;
+                        totalBalance += fdAmount;
+                        fdCount++;
+                    }
+                    else if (acc.AccountType != null && acc.AccountType.Contains("LOAN") && acc.LoanAccount != null)
+                    {
+                        // Calculate outstanding from transactions
+                        var loanAmount = acc.LoanAccount.LoanAmount ?? 0;
+                        var paidAmount = db.LoanTransactions
+                            .Where(lt => lt.LoanAccountID == acc.AccountID)
+                            .Sum(lt => lt.Amount ?? 0);
+                        var outstanding = loanAmount - paidAmount;
+                        totalLoanOutstanding += outstanding;
+                        loanCount++;
+                    }
+                }
+
+                ViewBag.TotalBalance = totalBalance;
+                ViewBag.SavingsBalance = savingsBalance;
+                ViewBag.SavingsAccountId = savingsAccountId;
+                ViewBag.TotalFD = totalFD;
+                ViewBag.FDCount = fdCount;
+                ViewBag.TotalLoanOutstanding = totalLoanOutstanding;
+                ViewBag.LoanCount = loanCount;
+
+                // Get recent transactions (last 5 from savings account)
+                if (!string.IsNullOrEmpty(savingsAccountId))
+                {
+                    var recentTransactions = db.SavingsTransactions
+                        .Where(t => t.SBAccountID.Trim() == savingsAccountId)
+                        .OrderByDescending(t => t.TransactionDate)
+                        .Take(5)
+                        .ToList();
+                    ViewBag.RecentTransactions = recentTransactions;
+                }
+            }
+
+            return View();
+        }
+
+        public ActionResult List(string searchTerm = "")
+        {
+            var data = string.IsNullOrEmpty(searchTerm)
+                ? manager.GetAllCustomers()
+                : manager.Search(searchTerm);
+
+            ViewBag.SearchTerm = searchTerm;
+            return View(data);
+        }
+
+        // GET: /Customer/Accounts
+        public ActionResult Accounts()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            
+            if (!string.IsNullOrEmpty(customerId))
+            {
+                var accounts = db.Accounts
+                    .Include(a => a.SavingsAccount)
+                    .Include(a => a.FixedDepositAccount)
+                    .Include(a => a.LoanAccount)
+                    .Where(a => a.CustomerID.Trim() == customerId)
+                    .OrderByDescending(a => a.OpenDate)
+                    .ToList();
+                
+                // Calculate loan paid amounts
+                var loanPaidAmounts = new Dictionary<string, decimal>();
+                foreach (var acc in accounts.Where(a => a.AccountType != null && a.AccountType.Contains("LOAN")))
+                {
+                    var paidAmount = db.LoanTransactions
+                        .Where(lt => lt.LoanAccountID == acc.AccountID)
+                        .Sum(lt => lt.Amount ?? 0);
+                    loanPaidAmounts[acc.AccountID] = paidAmount;
+                }
+                
+                ViewBag.Accounts = accounts;
+                ViewBag.LoanPaidAmounts = loanPaidAmounts;
+            }
+            
+            return View();
+        }
+
+        // GET: /Customer/Transactions
+        public ActionResult Transactions()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            
+            if (!string.IsNullOrEmpty(customerId))
+            {
+                // Get savings account
+                var savingsAccount = db.Accounts
+                    .Include(a => a.SavingsAccount)
+                    .Where(a => a.CustomerID.Trim() == customerId && 
+                           a.AccountType.Contains("SAVING") && 
+                           a.Status == "OPEN")
+                    .FirstOrDefault();
+
+                if (savingsAccount != null)
+                {
+                    var transactions = db.SavingsTransactions
+                        .Where(t => t.SBAccountID.Trim() == savingsAccount.AccountID.Trim())
+                        .OrderByDescending(t => t.TransactionDate)
+                        .Take(100)
+                        .ToList();
+                    
+                    // Calculate totals
+                    decimal totalCredits = transactions
+                        .Where(t => t.TransactionType != null && 
+                               (t.TransactionType.ToUpper().Contains("DEPOSIT") || 
+                                t.TransactionType.ToUpper().Contains("CREDIT")))
+                        .Sum(t => t.Amount ?? 0);
+                    
+                    decimal totalDebits = transactions
+                        .Where(t => t.TransactionType != null && 
+                               (t.TransactionType.ToUpper().Contains("WITHDRAW") || 
+                                t.TransactionType.ToUpper().Contains("DEBIT")))
+                        .Sum(t => t.Amount ?? 0);
+                    
+                    ViewBag.TotalCredits = totalCredits;
+                    ViewBag.TotalDebits = totalDebits;
+                    ViewBag.Accounts = db.Accounts.Where(a => a.CustomerID.Trim() == customerId).ToList();
+                    
+                    return View(transactions);
+                }
+            }
+            
+            return View(new List<SavingsTransaction>());
+        }
+
+        // GET: /Customer/Transfer
+        [HttpGet]
+        public ActionResult Transfer()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            LoadSavingsAccountInfo(customerId);
+            
+            return View();
+        }
+
+        // POST: /Customer/Transfer
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Transfer(string fromAccountId, string toAccountId, decimal amount, string pin, string remarks)
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            
+            try
+            {
+                // Validate inputs
+                if (string.IsNullOrWhiteSpace(fromAccountId) || string.IsNullOrWhiteSpace(toAccountId))
+                {
+                    TempData["Message"] = "Both account IDs are required.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                if (amount <= 0)
+                {
+                    TempData["Message"] = "Amount must be greater than zero.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                // Verify accounts exist and are active
+                var fromAccount = db.SavingsAccounts.Find(fromAccountId.Trim());
+                var toAccount = db.SavingsAccounts.Find(toAccountId.Trim());
+
+                if (fromAccount == null)
+                {
+                    TempData["Message"] = "Source account not found.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                if (toAccount == null)
+                {
+                    TempData["Message"] = "Beneficiary account not found.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                // Verify ownership
+                if (fromAccount.CustomerID.Trim() != customerId)
+                {
+                    TempData["Message"] = "Unauthorized: You can only transfer from your own account.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                // Check balance
+                if (fromAccount.Balance < amount)
+                {
+                    TempData["Message"] = $"Insufficient balance. Available: ₹{fromAccount.Balance:N2}";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                // Perform transfer
+                fromAccount.Balance -= amount;
+                toAccount.Balance += amount;
+
+                // Record debit transaction (without BalanceAfterTransaction and Remarks fields)
+                var debitTx = new SavingsTransaction
+                {
+                    SBAccountID = fromAccountId.Trim(),
+                    TransactionType = "Withdraw",  // Use standard transaction type
+                    Amount = amount,
+                    TransactionDate = DateTime.Now
+                };
+                db.SavingsTransactions.Add(debitTx);
+
+                // Record credit transaction
+                var creditTx = new SavingsTransaction
+                {
+                    SBAccountID = toAccountId.Trim(),
+                    TransactionType = "Deposit",  // Use standard transaction type
+                    Amount = amount,
+                    TransactionDate = DateTime.Now
+                };
+                db.SavingsTransactions.Add(creditTx);
+
+                db.SaveChanges();
+
+                TempData["Message"] = $"Transfer successful! ₹{amount:N2} transferred to {toAccountId}. New balance: ₹{fromAccount.Balance:N2}";
+                return RedirectToAction("Transfer");
+            }
+            catch (Exception ex)
+            {
+                TempData["Message"] = $"Transfer failed: {ex.Message}";
+                LoadSavingsAccountInfo(customerId);
+                return View();
+            }
+        }
+
+        // GET: /Customer/PayEMI
+        [HttpGet]
+        public ActionResult PayEMI()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            LoadSavingsAccountInfo(customerId);
+            
+            // Load loan accounts
+            var loans = db.Accounts
+                .Include(a => a.LoanAccount)
+                .Where(a => a.CustomerID.Trim() == customerId && 
+                       a.AccountType.Contains("LOAN") && 
+                       a.Status == "OPEN")
+                .ToList();
+            
+            ViewBag.Loans = loans;
+            
+            // Load recent EMI payments
+            var loanAccountIds = loans.Select(l => l.AccountID).ToList();
+            var recentPayments = db.LoanTransactions
+                .Where(t => loanAccountIds.Contains(t.LoanAccountID))
+                .OrderByDescending(t => t.EmiDate)
+                .Take(10)
+                .ToList();
+            
+            ViewBag.RecentEMIPayments = recentPayments;
+            
+            return View();
+        }
+
+        // POST: /Customer/PayEMI
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult PayEMI(string loanAccountId, string savingsAccountId, decimal amount)
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            
+            try
+            {
+                // Validate
+                var loanAccount = db.LoanAccounts.Find(loanAccountId.Trim());
+                var savingsAccount = db.SavingsAccounts.Find(savingsAccountId.Trim());
+
+                if (loanAccount == null || savingsAccount == null)
+                {
+                    TempData["Message"] = "Invalid account information.";
+                    return RedirectToAction("PayEMI");
+                }
+
+                // Verify ownership
+                if (loanAccount.CustomerID.Trim() != customerId || savingsAccount.CustomerID.Trim() != customerId)
+                {
+                    TempData["Message"] = "Unauthorized: You can only pay EMI for your own accounts.";
+                    return RedirectToAction("PayEMI");
+                }
+
+                // Check balance
+                if (savingsAccount.Balance < amount)
+                {
+                    TempData["Message"] = $"Insufficient balance. Available: ₹{savingsAccount.Balance:N2}";
+                    return RedirectToAction("PayEMI");
+                }
+
+                // Deduct from savings
+                savingsAccount.Balance -= amount;
+
+                // Calculate new outstanding
+                var paidSoFar = db.LoanTransactions
+                    .Where(lt => lt.LoanAccountID == loanAccountId.Trim())
+                    .Sum(lt => lt.Amount ?? 0);
+                var newOutstanding = (loanAccount.LoanAmount ?? 0) - (paidSoFar + amount);
+
+                // Record savings transaction
+                var savingsTx = new SavingsTransaction
+                {
+                    SBAccountID = savingsAccountId.Trim(),
+                    TransactionType = "Withdraw",
+                    Amount = amount,
+                    TransactionDate = DateTime.Now
+                };
+                db.SavingsTransactions.Add(savingsTx);
+
+                // Record loan transaction
+                var loanTx = new LoanTransaction
+                {
+                    LoanAccountID = loanAccountId.Trim(),
+                    Amount = amount,
+                    EmiDate = DateTime.Now,
+                    Outstanding = newOutstanding
+                };
+                db.LoanTransactions.Add(loanTx);
+
+                db.SaveChanges();
+
+                TempData["Message"] = $"EMI payment successful! ₹{amount:N2} paid. Outstanding: ₹{newOutstanding:N2}";
+                return RedirectToAction("PayEMI");
+            }
+            catch (Exception ex)
+            {
+                TempData["Message"] = $"EMI payment failed: {ex.Message}";
+                return RedirectToAction("PayEMI");
+            }
+        }
+
+        // GET: /Customer/OpenFD
+        [HttpGet]
+        public ActionResult OpenFD()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            LoadSavingsAccountInfo(customerId);
+            
+            return View();
+        }
+
+        // POST: /Customer/OpenFD
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult OpenFD(decimal amount, DateTime startDate, DateTime endDate, string savingsAccountId)
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+            
+            try
+            {
+                // Validate
+                if (amount < 10000)
+                {
+                    TempData["Message"] = "Minimum FD amount is ₹10,000.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                var tenure = (endDate - startDate).TotalDays;
+                if (tenure < 7)
+                {
+                    TempData["Message"] = "Minimum FD tenure is 7 days.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                var savingsAccount = db.SavingsAccounts.Find(savingsAccountId.Trim());
+                if (savingsAccount == null || savingsAccount.CustomerID.Trim() != customerId)
+                {
+                    TempData["Message"] = "Invalid savings account.";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                if (savingsAccount.Balance < amount)
+                {
+                    TempData["Message"] = $"Insufficient balance. Available: ₹{savingsAccount.Balance:N2}";
+                    LoadSavingsAccountInfo(customerId);
+                    return View();
+                }
+
+                // Get customer details for ROI calculation
+                var customer = db.Customers.Find(customerId);
+                int years = (int)Math.Ceiling(tenure / 365.0);
+                bool isSenior = BankRules.CalculateAge(customer.DOB) >= 60;
+                decimal roi = BankRules.GetFdRoi(years, isSenior);
+                decimal maturity = BankRules.CalculateFdMaturity(amount, roi, years, 1);
+
+                // Generate FD account ID
+                int next = db.Accounts.Count() + 1;
+                string fdAccountId = BankRules.GenerateAccountId("FD", next);
+
+                // Create account
+                var account = new Account
+                {
+                    AccountID = fdAccountId,
+                    AccountType = "FIXED-DEPOSIT",
+                    CustomerID = customerId,
+                    OpenedBy = customerId,
+                    OpenedByRole = "CUSTOMER",
+                    OpenDate = startDate,
+                    Status = "OPEN"
+                };
+                db.Accounts.Add(account);
+
+                // Create FD account
+                var fd = new FixedDepositAccount
+                {
+                    FDAccountID = fdAccountId,
+                    CustomerID = customerId,
+                    StartDate = startDate,
+                    EndDate = endDate,
+                    FD_ROI = roi,
+                    Amount = amount,
+                    MaturityAmount = maturity
+                };
+                db.FixedDepositAccounts.Add(fd);
+
+                // Deduct from savings
+                savingsAccount.Balance -= amount;
+
+                // Record transaction
+                var tx = new SavingsTransaction
+                {
+                    SBAccountID = savingsAccountId.Trim(),
+                    TransactionType = "Withdraw",
+                    Amount = amount,
+                    TransactionDate = DateTime.Now
+                };
+                db.SavingsTransactions.Add(tx);
+
+                db.SaveChanges();
+
+                TempData["Message"] = $"Fixed Deposit {fdAccountId} opened successfully! ROI: {roi}% | Maturity: ₹{maturity:N2}";
+                return RedirectToAction("Accounts");
+            }
+            catch (Exception ex)
+            {
+                TempData["Message"] = $"Failed to open FD: {ex.Message}";
+                LoadSavingsAccountInfo(customerId);
+                return View();
+            }
+        }
+
+        // Helper method to load savings account info
+        private void LoadSavingsAccountInfo(string customerId)
+        {
+            if (!string.IsNullOrEmpty(customerId))
+            {
+                var savingsAccount = db.Accounts
+                    .Include(a => a.SavingsAccount)
+                    .Where(a => a.CustomerID.Trim() == customerId && 
+                           a.AccountType.Contains("SAVING") && 
+                           a.Status == "OPEN")
+                    .FirstOrDefault();
+
+                if (savingsAccount != null)
+                {
+                    ViewBag.SavingsAccountId = savingsAccount.AccountID;
+                    ViewBag.SavingsBalance = savingsAccount.SavingsAccount?.Balance ?? 0;
+                }
+            }
+        }

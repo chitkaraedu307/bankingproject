@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BankApp.BLL/BankApp.BLL.csproj" Id="7a928d31-1e04-42aa-b7d9-8f012e168468" />
+  <Project Path="BankApp.DAL/BankApp.DAL.csproj" Id="6c585c94-a0c8-4fc6-b9f8-6a49a3d1ba3d" />
+  <Project Path="BankApp.UI/BankApp.UI.csproj" Id="4255bd4e-724b-4e0d-b249-89f5f9d9c1c9" />
+</Solution>

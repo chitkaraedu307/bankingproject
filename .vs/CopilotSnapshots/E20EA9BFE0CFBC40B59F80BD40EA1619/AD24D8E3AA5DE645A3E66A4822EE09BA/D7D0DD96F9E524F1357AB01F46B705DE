@@ -1,0 +1,167 @@
+﻿@{
+    ViewBag.Title = "Send Money";
+}
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h4 class="mb-0"><i class="bi bi-send"></i> Send Money</h4>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <strong>@TempData["Message"]</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Transfer", "Customer", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle"></i> <strong>Your Savings Account:</strong> @ViewBag.SavingsAccountId<br />
+                                    <strong>Available Balance:</strong> ₹@string.Format("{0:N2}", ViewBag.SavingsBalance ?? 0)
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">From Account <span class="text-danger">*</span></label>
+                                <input type="text" name="fromAccountId" class="form-control form-control-lg" 
+                                       value="@ViewBag.SavingsAccountId" readonly required />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">To Account ID <span class="text-danger">*</span></label>
+                                <input type="text" name="toAccountId" class="form-control form-control-lg" 
+                                       placeholder="Enter beneficiary account ID" required 
+                                       pattern="SB[0-9]{5}" title="Enter valid Savings Account ID (e.g., SB00001)" />
+                                <div class="form-text">Enter recipient's Savings Account ID</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Amount <span class="text-danger">*</span></label>
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text">₹</span>
+                                    <input type="number" name="amount" class="form-control" 
+                                           placeholder="0.00" step="0.01" min="1" max="@ViewBag.SavingsBalance" required />
+                                </div>
+                                <div class="form-text">Maximum: ₹@string.Format("{0:N2}", ViewBag.SavingsBalance ?? 0)</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label">Remarks (Optional)</label>
+                                <textarea name="remarks" class="form-control" rows="2" 
+                                          placeholder="Add a note or description for this transfer" maxlength="200"></textarea>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="alert alert-warning">
+                                    <i class="bi bi-exclamation-triangle"></i> <strong>Important:</strong>
+                                    <ul class="mb-0 mt-2">
+                                        <li>Please verify the recipient's account ID before transferring</li>
+                                        <li>Transfer is instant and cannot be reversed</li>
+                                        <li>Both accounts must be active</li>
+                                        <li>Minimum transfer amount: ₹1</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-lg btn-outline-secondary">
+                                        <i class="bi bi-x-circle"></i> Cancel
+                                    </a>
+                                    <button type="submit" class="btn btn-lg btn-primary">
+                                        <i class="bi bi-send"></i> Transfer Money
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Transfer History -->
+            <div class="card border-0 shadow mt-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Transfers</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.RecentTransfers != null && ((IEnumerable<dynamic>)ViewBag.RecentTransfers).Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>To Account</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var transfer in ((IEnumerable<dynamic>)ViewBag.RecentTransfers).Take(5))
+                                    {
+                                        <tr>
+                                            <td>@((DateTime)transfer.TransactionDate).ToString("dd MMM yyyy, hh:mm tt")</td>
+                                            <td>@transfer.ToAccount</td>
+                                            <td class="text-danger fw-bold">-₹@string.Format("{0:N2}", transfer.Amount)</td>
+                                            <td><span class="badge bg-success">Completed</span></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center py-3 mb-0">No recent transfers</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Form validation
+    (function () {
+        'use strict'
+        var forms = document.querySelectorAll('.needs-validation')
+        Array.prototype.slice.call(forms).forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+    })()
+</script>
+
+<style>
+    .card {
+        border-radius: 15px;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5568d3 0%, #66398b 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+</style>

@@ -1,0 +1,48 @@
+﻿@{
+    ViewBag.Title = "Deposit / Withdraw";
+}
+
+@Html.Partial("_EmployeeNav")
+
+<div class="container py-4">
+    <h3>Deposit / Withdraw</h3>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <strong>@TempData["Message"]</strong>
+            @if (TempData["LastAccountId"] != null)
+            {
+                <br />
+                <a href="@Url.Action("Transactions", "Employee", new { sbAccountId = TempData["LastAccountId"] })" class="alert-link">View Transactions for @TempData["LastAccountId"]</a>
+            }
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @using (Html.BeginForm("DepositWithdraw", "Employee", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">SB Account ID</label>
+                <input type="text" name="sbAccountId" class="form-control" required value="@(TempData["LastAccountId"] ?? "")" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Amount</label>
+                <input type="number" name="amount" step="0.01" min="0.01" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Action</label>
+                <select name="actionType" class="form-select" required>
+                    <option value="Deposit">Deposit</option>
+                    <option value="Withdraw">Withdraw</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <a class="btn btn-secondary" href="@Url.Action("Transactions", "Employee")">View All Transactions</a>
+            </div>
+        </div>
+    }
+</div>

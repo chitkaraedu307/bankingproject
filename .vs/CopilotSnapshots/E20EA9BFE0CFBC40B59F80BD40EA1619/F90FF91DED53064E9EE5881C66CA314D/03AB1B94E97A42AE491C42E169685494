@@ -1,0 +1,76 @@
+﻿@model BankApp.DAL.Employee
+@{
+    ViewBag.Title = "Add Employee";
+    var depts = ViewBag.Departments as SelectList ?? new SelectList(Enumerable.Empty<SelectListItem>());
+}
+
+<div class="container py-4">
+    <h3>Add Employee</h3>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    <div class="alert alert-secondary">
+        Emp ID and initial password will be auto-generated. Please provide the employee name, PAN and department.
+    </div>
+
+    @using (Html.BeginForm("AddEmployee", "Manager", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.EmployeeName)
+                @Html.TextBoxFor(m => m.EmployeeName, new { 
+                    @class = "form-control", 
+                    required = "required", 
+                    pattern = "[A-Za-z ]+",
+                    title = "Name should contain only alphabets and spaces",
+                    placeholder = "Full name (alphabets only)" 
+                })
+                <small class="text-muted">Alphabets and spaces only</small>
+            </div>
+
+            <div class="col-md-4">
+                @Html.LabelFor(m => m.Pan)
+                @Html.TextBoxFor(m => m.Pan, new { 
+                    @class = "form-control", 
+                    pattern = "[A-Z]{4}[0-9]{4}[A-Z]{2}",
+                    maxlength = "10",
+                    style = "text-transform:uppercase",
+                    title = "PAN format: 4 letters + 4 digits + 2 letters (e.g., ABCD1234EF)",
+                    placeholder = "ABCD1234EF", 
+                    required = "required" 
+                })
+                <small class="text-muted">Format: 4 letters + 4 digits + 2 letters</small>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Department</label>
+                @Html.DropDownList("DeptId", depts, "-- Select Department --", new { @class = "form-select", required = "required" })
+            </div>
+
+            <!-- Hidden inputs left intentionally blank so server can auto-generate when model binding occurs -->
+            @Html.HiddenFor(m => m.EmpId)
+            @Html.HiddenFor(m => m.Password)
+
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">Add Employee</button>
+                <a href="@Url.Action("Dashboard", "Manager")" class="btn btn-secondary ms-2">Cancel</a>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    // Force uppercase for PAN input
+    document.addEventListener('DOMContentLoaded', function() {
+        var panInput = document.querySelector('input[name="Pan"]');
+        if (panInput) {
+            panInput.addEventListener('input', function(e) {
+                this.value = this.value.toUpperCase();
+            });
+        }
+    });
+</script>

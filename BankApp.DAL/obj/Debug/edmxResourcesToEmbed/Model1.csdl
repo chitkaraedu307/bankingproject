@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BankDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Account">
+    <Key>
+      <PropertyRef Name="AccountID" />
+    </Key>
+    <Property Name="AccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="AccountType" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="CustomerID" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="OpenedBy" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="OpenedByRole" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="OpenDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Status" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="ClosedDate" Type="DateTime" Precision="0" />
+    <NavigationProperty Name="Customer" Relationship="Self.FK_Account_Customer" FromRole="Account" ToRole="Customer" />
+    <NavigationProperty Name="Employee" Relationship="Self.FK_Account_Employee" FromRole="Account" ToRole="Employee" />
+    <NavigationProperty Name="FixedDepositAccount" Relationship="Self.FK_FDAccount_Account" FromRole="Account" ToRole="FixedDepositAccount" />
+    <NavigationProperty Name="LoanAccount" Relationship="Self.FK_LoanAccount_Account" FromRole="Account" ToRole="LoanAccount" />
+    <NavigationProperty Name="SavingsAccount" Relationship="Self.FK_SavingsAccount_Account" FromRole="Account" ToRole="SavingsAccount" />
+  </EntityType>
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="CustId" />
+    </Key>
+    <Property Name="CustId" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CustName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DOB" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Pan" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Address" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Accounts" Relationship="Self.FK_Account_Customer" FromRole="Customer" ToRole="Account" />
+    <NavigationProperty Name="FixedDepositAccounts" Relationship="Self.FK_FDAccount_Customer" FromRole="Customer" ToRole="FixedDepositAccount" />
+    <NavigationProperty Name="LoanAccounts" Relationship="Self.FK_LoanAccount_Customer" FromRole="Customer" ToRole="LoanAccount" />
+    <NavigationProperty Name="SavingsAccounts" Relationship="Self.FK_SavingsAccount_Customer" FromRole="Customer" ToRole="SavingsAccount" />
+  </EntityType>
+  <EntityType Name="Department">
+    <Key>
+      <PropertyRef Name="DeptId" />
+    </Key>
+    <Property Name="DeptId" Type="String" MaxLength="6" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="DeptName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Employees" Relationship="Self.FK_Employee_Department" FromRole="Department" ToRole="Employee" />
+  </EntityType>
+  <EntityType Name="Employee">
+    <Key>
+      <PropertyRef Name="EmpId" />
+    </Key>
+    <Property Name="EmpId" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="EmployeeName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="DeptId" Type="String" MaxLength="6" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="Pan" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <NavigationProperty Name="Accounts" Relationship="Self.FK_Account_Employee" FromRole="Employee" ToRole="Account" />
+    <NavigationProperty Name="Department" Relationship="Self.FK_Employee_Department" FromRole="Employee" ToRole="Department" />
+  </EntityType>
+  <EntityType Name="FDTransaction">
+    <Key>
+      <PropertyRef Name="TransactionID" />
+    </Key>
+    <Property Name="TransactionID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FDAccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TransactionType" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="FixedDepositAccount" Relationship="Self.FK_FDTransaction_Account" FromRole="FDTransaction" ToRole="FixedDepositAccount" />
+  </EntityType>
+  <EntityType Name="FixedDepositAccount">
+    <Key>
+      <PropertyRef Name="FDAccountID" />
+    </Key>
+    <Property Name="FDAccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CustomerID" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="FD_ROI" Type="Decimal" Precision="4" Scale="2" Nullable="false" />
+    <Property Name="Amount" Type="Decimal" Precision="12" Scale="2" />
+    <Property Name="MaturityAmount" Type="Decimal" Precision="37" Scale="11" annotation:StoreGeneratedPattern="Computed" />
+    <NavigationProperty Name="Account" Relationship="Self.FK_FDAccount_Account" FromRole="FixedDepositAccount" ToRole="Account" />
+    <NavigationProperty Name="Customer" Relationship="Self.FK_FDAccount_Customer" FromRole="FixedDepositAccount" ToRole="Customer" />
+    <NavigationProperty Name="FDTransactions" Relationship="Self.FK_FDTransaction_Account" FromRole="FixedDepositAccount" ToRole="FDTransaction" />
+  </EntityType>
+  <EntityType Name="LoanAccount">
+    <Key>
+      <PropertyRef Name="LoanAccountID" />
+    </Key>
+    <Property Name="LoanAccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CustomerID" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="LoanAmount" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Tenure" Type="Int32" Nullable="false" />
+    <Property Name="LoanROI" Type="Decimal" Precision="4" Scale="2" Nullable="false" />
+    <Property Name="EMI" Type="Decimal" Precision="12" Scale="2" />
+    <NavigationProperty Name="Account" Relationship="Self.FK_LoanAccount_Account" FromRole="LoanAccount" ToRole="Account" />
+    <NavigationProperty Name="Customer" Relationship="Self.FK_LoanAccount_Customer" FromRole="LoanAccount" ToRole="Customer" />
+    <NavigationProperty Name="LoanTransactions" Relationship="Self.FK_LoanTransaction_Account" FromRole="LoanAccount" ToRole="LoanTransaction" />
+  </EntityType>
+  <EntityType Name="LoanTransaction">
+    <Key>
+      <PropertyRef Name="TransactionNo" />
+    </Key>
+    <Property Name="TransactionNo" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="LoanAccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="EmiDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="Outstanding" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="LoanAccount" Relationship="Self.FK_LoanTransaction_Account" FromRole="LoanTransaction" ToRole="LoanAccount" />
+  </EntityType>
+  <EntityType Name="Manager">
+    <Key>
+      <PropertyRef Name="ManagerID" />
+    </Key>
+    <Property Name="ManagerID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="ManagerName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="PAN" Type="String" MaxLength="10" FixedLength="true" Unicode="false" Nullable="false" />
+  </EntityType>
+  <EntityType Name="SavingsAccount">
+    <Key>
+      <PropertyRef Name="SBAccountID" />
+    </Key>
+    <Property Name="SBAccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="CustomerID" Type="String" MaxLength="8" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="Balance" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="Account" Relationship="Self.FK_SavingsAccount_Account" FromRole="SavingsAccount" ToRole="Account" />
+    <NavigationProperty Name="Customer" Relationship="Self.FK_SavingsAccount_Customer" FromRole="SavingsAccount" ToRole="Customer" />
+    <NavigationProperty Name="SavingsTransactions" Relationship="Self.FK_SavingsTransaction_Account" FromRole="SavingsAccount" ToRole="SavingsTransaction" />
+  </EntityType>
+  <EntityType Name="SavingsTransaction">
+    <Key>
+      <PropertyRef Name="TransactionId" />
+    </Key>
+    <Property Name="TransactionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SBAccountID" Type="String" MaxLength="7" FixedLength="true" Unicode="false" Nullable="false" />
+    <Property Name="TransactionDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionType" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" />
+    <NavigationProperty Name="SavingsAccount" Relationship="Self.FK_SavingsTransaction_Account" FromRole="SavingsTransaction" ToRole="SavingsAccount" />
+  </EntityType>
+  <EntityType Name="UserLogin">
+    <Key>
+      <PropertyRef Name="UserID" />
+    </Key>
+    <Property Name="UserID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="Role" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="ReferenceID" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_Account_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+    <End Role="Account" Type="Self.Account" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustId" />
+      </Principal>
+      <Dependent Role="Account">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Account_Employee">
+    <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+    <End Role="Account" Type="Self.Account" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Employee">
+        <PropertyRef Name="EmpId" />
+      </Principal>
+      <Dependent Role="Account">
+        <PropertyRef Name="OpenedBy" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_FDAccount_Account">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="FixedDepositAccount" Type="Self.FixedDepositAccount" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="AccountID" />
+      </Principal>
+      <Dependent Role="FixedDepositAccount">
+        <PropertyRef Name="FDAccountID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LoanAccount_Account">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="LoanAccount" Type="Self.LoanAccount" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="AccountID" />
+      </Principal>
+      <Dependent Role="LoanAccount">
+        <PropertyRef Name="LoanAccountID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SavingsAccount_Account">
+    <End Role="Account" Type="Self.Account" Multiplicity="1" />
+    <End Role="SavingsAccount" Type="Self.SavingsAccount" Multiplicity="0..1" />
+    <ReferentialConstraint>
+      <Principal Role="Account">
+        <PropertyRef Name="AccountID" />
+      </Principal>
+      <Dependent Role="SavingsAccount">
+        <PropertyRef Name="SBAccountID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_FDAccount_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+    <End Role="FixedDepositAccount" Type="Self.FixedDepositAccount" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustId" />
+      </Principal>
+      <Dependent Role="FixedDepositAccount">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LoanAccount_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+    <End Role="LoanAccount" Type="Self.LoanAccount" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustId" />
+      </Principal>
+      <Dependent Role="LoanAccount">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SavingsAccount_Customer">
+    <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+    <End Role="SavingsAccount" Type="Self.SavingsAccount" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustId" />
+      </Principal>
+      <Dependent Role="SavingsAccount">
+        <PropertyRef Name="CustomerID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Employee_Department">
+    <End Role="Department" Type="Self.Department" Multiplicity="1" />
+    <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Department">
+        <PropertyRef Name="DeptId" />
+      </Principal>
+      <Dependent Role="Employee">
+        <PropertyRef Name="DeptId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_FDTransaction_Account">
+    <End Role="FixedDepositAccount" Type="Self.FixedDepositAccount" Multiplicity="1" />
+    <End Role="FDTransaction" Type="Self.FDTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FixedDepositAccount">
+        <PropertyRef Name="FDAccountID" />
+      </Principal>
+      <Dependent Role="FDTransaction">
+        <PropertyRef Name="FDAccountID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_LoanTransaction_Account">
+    <End Role="LoanAccount" Type="Self.LoanAccount" Multiplicity="1" />
+    <End Role="LoanTransaction" Type="Self.LoanTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="LoanAccount">
+        <PropertyRef Name="LoanAccountID" />
+      </Principal>
+      <Dependent Role="LoanTransaction">
+        <PropertyRef Name="LoanAccountID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SavingsTransaction_Account">
+    <End Role="SavingsAccount" Type="Self.SavingsAccount" Multiplicity="1" />
+    <End Role="SavingsTransaction" Type="Self.SavingsTransaction" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SavingsAccount">
+        <PropertyRef Name="SBAccountID" />
+      </Principal>
+      <Dependent Role="SavingsTransaction">
+        <PropertyRef Name="SBAccountID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="BankDBEntities1" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Accounts" EntityType="Self.Account" />
+    <EntitySet Name="Customers" EntityType="Self.Customer" />
+    <EntitySet Name="Departments" EntityType="Self.Department" />
+    <EntitySet Name="Employees" EntityType="Self.Employee" />
+    <EntitySet Name="FDTransactions" EntityType="Self.FDTransaction" />
+    <EntitySet Name="FixedDepositAccounts" EntityType="Self.FixedDepositAccount" />
+    <EntitySet Name="LoanAccounts" EntityType="Self.LoanAccount" />
+    <EntitySet Name="LoanTransactions" EntityType="Self.LoanTransaction" />
+    <EntitySet Name="Managers" EntityType="Self.Manager" />
+    <EntitySet Name="SavingsAccounts" EntityType="Self.SavingsAccount" />
+    <EntitySet Name="SavingsTransactions" EntityType="Self.SavingsTransaction" />
+    <EntitySet Name="UserLogins" EntityType="Self.UserLogin" />
+    <AssociationSet Name="FK_Account_Customer" Association="Self.FK_Account_Customer">
+      <End Role="Customer" EntitySet="Customers" />
+      <End Role="Account" EntitySet="Accounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Account_Employee" Association="Self.FK_Account_Employee">
+      <End Role="Employee" EntitySet="Employees" />
+      <End Role="Account" EntitySet="Accounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_FDAccount_Account" Association="Self.FK_FDAccount_Account">
+      <End Role="Account" EntitySet="Accounts" />
+      <End Role="FixedDepositAccount" EntitySet="FixedDepositAccounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LoanAccount_Account" Association="Self.FK_LoanAccount_Account">
+      <End Role="Account" EntitySet="Accounts" />
+      <End Role="LoanAccount" EntitySet="LoanAccounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SavingsAccount_Account" Association="Self.FK_SavingsAccount_Account">
+      <End Role="Account" EntitySet="Accounts" />
+      <End Role="SavingsAccount" EntitySet="SavingsAccounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_FDAccount_Customer" Association="Self.FK_FDAccount_Customer">
+      <End Role="Customer" EntitySet="Customers" />
+      <End Role="FixedDepositAccount" EntitySet="FixedDepositAccounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LoanAccount_Customer" Association="Self.FK_LoanAccount_Customer">
+      <End Role="Customer" EntitySet="Customers" />
+      <End Role="LoanAccount" EntitySet="LoanAccounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SavingsAccount_Customer" Association="Self.FK_SavingsAccount_Customer">
+      <End Role="Customer" EntitySet="Customers" />
+      <End Role="SavingsAccount" EntitySet="SavingsAccounts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Employee_Department" Association="Self.FK_Employee_Department">
+      <End Role="Department" EntitySet="Departments" />
+      <End Role="Employee" EntitySet="Employees" />
+    </AssociationSet>
+    <AssociationSet Name="FK_FDTransaction_Account" Association="Self.FK_FDTransaction_Account">
+      <End Role="FixedDepositAccount" EntitySet="FixedDepositAccounts" />
+      <End Role="FDTransaction" EntitySet="FDTransactions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_LoanTransaction_Account" Association="Self.FK_LoanTransaction_Account">
+      <End Role="LoanAccount" EntitySet="LoanAccounts" />
+      <End Role="LoanTransaction" EntitySet="LoanTransactions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SavingsTransaction_Account" Association="Self.FK_SavingsTransaction_Account">
+      <End Role="SavingsAccount" EntitySet="SavingsAccounts" />
+      <End Role="SavingsTransaction" EntitySet="SavingsTransactions" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

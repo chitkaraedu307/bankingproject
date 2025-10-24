@@ -1,0 +1,52 @@
+﻿@model IEnumerable<BankApp.DAL.SavingsTransaction>
+@{
+    ViewBag.Title = "Savings Transactions";
+    var filter = ViewBag.FilterAccount as string ?? string.Empty;
+}
+
+<div class="container py-4">
+    <h3>Savings Transactions</h3>
+
+    <p>
+        <a class="btn btn-secondary" href="@Url.Action("Dashboard", "Employee")">Back</a>
+        <a class="btn btn-primary" href="@Url.Action("DepositWithdraw", "Employee")">Deposit / Withdraw</a>
+    </p>
+
+    <form method="get" class="mb-3 d-flex gap-2">
+        <input type="text" name="sbAccountId" class="form-control" placeholder="SB Account ID (optional)" value="@filter" />
+        <button class="btn btn-outline-primary">Filter</button>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>SB Account</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var t in Model)
+                    {
+                        <tr>
+                            <td>@t.TransactionId</td>
+                            <td>@t.SBAccountID</td>
+                            <td>@(t.TransactionDate.HasValue ? t.TransactionDate.Value.ToString("yyyy-MM-dd") : "-")</td>
+                            <td>@t.TransactionType</td>
+                            <td>@(t.Amount.HasValue ? t.Amount.Value.ToString("N2") : "0.00")</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5" class="text-center text-muted">No transactions found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div></div>

@@ -1,0 +1,273 @@
+﻿using BankApp.DAL;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BankApp.BLL
+{
+    public class AccountManager
+    {
+        private readonly Repository<Account> accountRepo = new Repository<Account>();
+        private readonly Repository<SavingsAccount> savingsRepo = new Repository<SavingsAccount>();
+        private readonly Repository<FixedDepositAccount> fdRepo = new Repository<FixedDepositAccount>();
+        private readonly Repository<LoanAccount> loanRepo = new Repository<LoanAccount>();
+        private readonly Repository<Customer> custRepo = new Repository<Customer>();
+
+        // Open Savings
+        public string OpenSavings(string custId, decimal initialDeposit, string openedBy, string openedByRole)
+        {
+            // validations
+            var customer = custRepo.GetById(custId);
+            if (customer == null) return "Customer not found.";
+
+            // Employee/Manager cannot be customer: ensure Customer Pan not in Employee/Manager (optional check)
+            // No customer should have more than 1 savings account
+            if (savingsRepo.GetAll().Any(s => s.CustomerID == custId))
+                return "Customer already has a savings account.";
+
+            if (initialDeposit < 1000m) return "Initial deposit must be at least ₹1,000.";
+
+            // generate AccountID
+            int next = accountRepo.GetAll().Count() + 1;
+            string accountId = BankRules.GenerateAccountId("SB", next);
+
+            // create Account (base)
+            var acc = new Account
+            {
+                AccountID = accountId,
+                AccountType = "SAVING",
+                CustomerID = custId,
+                OpenedBy = openedBy,
+                OpenedByRole = openedByRole,
+                OpenDate = DateTime.Today,
+                Status = "OPEN"
+            };
+            accountRepo.Insert(acc);
+
+            // create SavingsAccount
+            var sb = new SavingsAccount
+            {
+                SBAccountID = accountId,
+                CustomerID = custId,
+                Balance = initialDeposit
+            };
+            savingsRepo.Insert(sb);
+
+            // commit
+            accountRepo.Save();
+            savingsRepo.Save();
+
+            return $"Savings account {accountId} opened successfully with balance ₹{initialDeposit}.";
+        }
+
+        // Open Fixed Deposit
+        public string OpenFixedDeposit(string custId, decimal amount, DateTime startDate, DateTime endDate, string openedBy)
+        {
+            if (amount < 10000m) return "FD minimum deposit is ₹10,000.";
+            var customer = custRepo.GetById(custId);
+            if (customer == null) return "Customer not found.";
+
+            int years = (int)Math.Ceiling((endDate - startDate).TotalDays / 365.0);
+            bool isSenior = BankRules.CalculateAge(customer.DOB) >= 60;
+
+            decimal roi = BankRules.GetFdRoi(years, isSenior);
+            decimal maturity = BankRules.CalculateFdMaturity(amount, roi, years, 1);
+
+            int next = accountRepo.GetAll().Count() + 1;
+            string accountId = BankRules.GenerateAccountId("FD", next);
+
+            var acc = new Account
+            {
+                AccountID = accountId,
+                AccountType = "FIXED-DEPOSIT",
+                CustomerID = custId,
+                OpenedBy = openedBy,
+                OpenedByRole = "EMPLOYEE",
+                OpenDate = startDate,
+                Status = "OPEN"
+            };
+            accountRepo.Insert(acc);
+
+            var fd = new FixedDepositAccount
+            {
+                FDAccountID = accountId,
+                CustomerID = custId,
+                StartDate = startDate,
+                EndDate = endDate,
+                FD_ROI = roi,
+                Amount = amount
+                // MaturityAmount could be computed or stored depending on your model
+            };
+            fdRepo.Insert(fd);
+
+            accountRepo.Save();
+            fdRepo.Save();
+
+            return $"FD {accountId} opened. ROI: {roi}% Maturity Amount: ₹{Math.Round(maturity, 2)}";
+        }
+
+        // Open Loan
+        public string OpenLoan(string custId, decimal loanAmount, int tenureMonths, decimal monthlyIncome, string openedBy)
+        {
+            if (loanAmount < 10000m) return "Minimum loan amount is ₹10,000.";
+            var customer = custRepo.GetById(custId);
+            if (customer == null) return "Customer not found.";
+
+            bool isSenior = BankRules.CalculateAge(customer.DOB) >= 60;
+            if (isSenior && loanAmount > 100000m) return "Senior citizens cannot be sanctioned loans greater than ₹1,00,000.";
+
+            decimal roi = BankRules.GetLoanRoi(loanAmount, isSenior);
+            decimal emi = BankRules.CalculateEmi(loanAmount, roi, tenureMonths);
+
+            if (emi > monthlyIncome * 0.6m) return $"EMI ₹{Math.Round(emi, 2)} exceeds 60% of monthly income.";
+
+            int next = accountRepo.GetAll().Count() + 1;
+            string accountId = BankRules.GenerateAccountId("LN", next);
+
+            // insert account and loan account
+            var acc = new Account
+            {
+                AccountID = accountId,
+                AccountType = "LOAN",
+                CustomerID = custId,
+                OpenedBy = openedBy,
+                OpenedByRole = "EMPLOYEE",
+                OpenDate = DateTime.Today,
+                Status = "OPEN"
+            };
+            accountRepo.Insert(acc);
+
+            var loan = new LoanAccount
+            {
+                LoanAccountID = accountId,
+                CustomerID = custId,
+                LoanAmount = loanAmount,
+                StartDate = DateTime.Today,
+                Tenure = tenureMonths,
+                LoanROI = roi,
+                EMI = emi
+            };
+            loanRepo.Insert(loan);
+
+            accountRepo.Save();
+            loanRepo.Save();
+
+            return $"Loan {accountId} created. EMI: ₹{Math.Round(emi, 2)} at ROI {roi}%";
+        }
+
+        // Deposit to savings
+        public string DepositToSavings(string sbAccountId, decimal amount, string performedBy)
+        {
+            if (string.IsNullOrWhiteSpace(sbAccountId)) return "Account id is required.";
+            if (amount <= 0) return "Amount must be greater than zero.";
+
+            var sb = savingsRepo.GetById(sbAccountId);
+            if (sb == null) return "Savings account not found.";
+
+            sb.Balance = (sb.Balance ?? 0m) + amount;
+
+            // persist balance change
+            savingsRepo.Update(sb);
+            savingsRepo.Save();
+
+            // add transaction
+            var txRepo = new Repository<SavingsTransaction>();
+            var tx = new SavingsTransaction
+            {
+                SBAccountID = sbAccountId,
+                TransactionDate = DateTime.Today,
+                TransactionType = "Deposit",
+                Amount = amount
+            };
+            txRepo.Insert(tx);
+            txRepo.Save();
+
+            return $"Deposited ₹{Math.Round(amount, 2)} to {sbAccountId}. New balance: ₹{Math.Round(sb.Balance ?? 0m, 2)}";
+        }
+
+        // Withdraw from savings
+        public string WithdrawFromSavings(string sbAccountId, decimal amount, string performedBy)
+        {
+            if (string.IsNullOrWhiteSpace(sbAccountId)) return "Account id is required.";
+            if (amount <= 0) return "Amount must be greater than zero.";
+
+            var sb = savingsRepo.GetById(sbAccountId);
+            if (sb == null) return "Savings account not found.";
+
+            decimal balance = sb.Balance ?? 0m;
+            if (amount > balance) return $"Insufficient balance. Current balance: ₹{Math.Round(balance, 2)}";
+
+            sb.Balance = balance - amount;
+            savingsRepo.Update(sb);
+            savingsRepo.Save();
+
+            // add transaction
+            var txRepo = new Repository<SavingsTransaction>();
+            var tx = new SavingsTransaction
+            {
+                SBAccountID = sbAccountId,
+                TransactionDate = DateTime.Today,
+                TransactionType = "Withdraw",
+                Amount = amount
+            };
+            txRepo.Insert(tx);
+            txRepo.Save();
+
+            return $"Withdrew ₹{Math.Round(amount, 2)} from {sbAccountId}. New balance: ₹{Math.Round(sb.Balance ?? 0m, 2)}";
+        }
+
+        // Close account (marks account closed; for savings performs final withdrawal record if balance > 0)
+        public string CloseAccount(string accountId, string closedBy)
+        {
+            if (string.IsNullOrWhiteSpace(accountId)) return "Account id required.";
+
+            var acc = accountRepo.GetById(accountId);
+            if (acc == null) return "Account not found.";
+
+            if (acc.Status != null && acc.Status.ToUpper() == "CLOSED")
+                return "Account already closed.";
+
+            // Short transaction type labels must fit EF/DB length constraints (<= 10)
+            const string ClosePayoutType = "PAYOUT";
+
+            // If it's a savings account, handle balance
+            if (acc.AccountType != null && acc.AccountType.ToUpper().Contains("SAV"))
+            {
+                var sb = savingsRepo.GetById(accountId);
+                if (sb != null)
+                {
+                    decimal bal = sb.Balance ?? 0m;
+                    if (bal > 0m)
+                    {
+                        // create a withdrawal transaction representing payout on close
+                        var txRepo = new Repository<SavingsTransaction>();
+                        var tx = new SavingsTransaction
+                        {
+                            SBAccountID = accountId,
+                            TransactionDate = DateTime.Today,
+                            TransactionType = ClosePayoutType,
+                            Amount = bal
+                        };
+                        txRepo.Insert(tx);
+                        txRepo.Save();
+                    }
+
+                    // zero the balance
+                    sb.Balance = 0m;
+                    savingsRepo.Update(sb);
+                    savingsRepo.Save();
+                }
+            }
+
+            // Mark account closed
+            acc.Status = "CLOSED";
+            acc.ClosedDate = DateTime.Today;
+            accountRepo.Update(acc);
+            accountRepo.Save();
+
+            return $"Account {accountId} closed successfully.";
+        }
+    }
+}

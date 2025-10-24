@@ -1,0 +1,106 @@
+﻿@{ 
+
+    ViewBag.Title = "Login";
+}
+
+<style>
+    .login-page {
+        max-width: 420px;
+        margin: 3rem auto;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1rem;
+    }
+
+        .brand svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .brand .title {
+            font-weight: 700;
+            margin: 0;
+        }
+
+    .card-login {
+        padding: 1.75rem;
+        border-radius: .5rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .small-link {
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="container login-page">
+    <div class="brand" role="img" aria-label="BankManager logo">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <title>BankManager</title>
+            <polygon points="32,6 4,22 60,22" fill="#0d6efd" />
+            <rect x="10" y="22" width="44" height="32" rx="2" ry="2" fill="#ffffff" stroke="#0d6efd" stroke-width="2" />
+            <rect x="16" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="29" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="42" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="28" y="36" width="8" height="14" fill="#6c757d" />
+            <rect x="4" y="54" width="56" height="4" fill="#0d6efd" />
+        </svg>
+        <div>
+            <h3 class="title mb-0">BankManager</h3>
+          
+        </div>
+    </div>
+
+    <div class="card card-login">
+        <h4 class="text-center mb-3">Sign in</h4>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle"></i> @TempData["Message"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (ViewBag.Message != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle"></i> @ViewBag.Message
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @using (Html.BeginForm("Index", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-person"></i> Username
+                </label>
+                <input name="username" class="form-control form-control-lg" placeholder="Enter your username" required autofocus />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">
+                    <i class="bi bi-lock"></i> Password
+                </label>
+                <input name="password" type="password" class="form-control form-control-lg" placeholder="Enter your password" required />
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </button>
+            </div>
+
+            <div class="text-center">
+                <a href="@Url.Action("ForgotPassword", "Login")" class="small-link text-decoration-none">
+                    <i class="bi bi-question-circle"></i> Forgot password?
+                </a>
+            </div>
+        }
+    </div>
+</div>

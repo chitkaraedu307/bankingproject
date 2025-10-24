@@ -1,0 +1,145 @@
+﻿@model BankApp.DAL.Customer
+@{
+    ViewBag.Title = "My Profile";
+}
+
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Profile Information -->
+            <div class="card border-0 shadow-sm mb-4" style="background: white;">
+                <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <h4 class="mb-0"><i class="bi bi-person-circle"></i> My Profile</h4>
+                </div>
+                <div class="card-body p-4">
+                    @if (TempData["Message"] != null)
+                    {
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <strong>@TempData["Message"]</strong>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Customer ID</label>
+                                <p class="h5 text-dark">@Model.CustId</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Full Name</label>
+                                <p class="h5 text-dark">@Model.CustName</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Date of Birth</label>
+                                <p class="h5 text-dark">@Model.DOB.ToString("dd MMM yyyy")</p>
+                                <small class="text-muted">Age: @BankApp.BLL.BankRules.CalculateAge(Model.DOB) years</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">PAN Number</label>
+                                <p class="h5 text-dark">@Model.Pan</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Phone Number</label>
+                                <p class="h5 text-dark">@Model.PhoneNumber</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Member Since</label>
+                                <p class="h5 text-dark">
+                                    @if (Model.Accounts != null && Model.Accounts.Any())
+                                    {
+                                        var oldestAccount = Model.Accounts.OrderBy(a => a.OpenDate).FirstOrDefault();
+                                        if (oldestAccount != null)
+                                        {
+                                            @oldestAccount.OpenDate.ToString("dd MMM yyyy")
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Address</label>
+                                <p class="h5 text-dark">@Model.Address</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-2">Need to update your information?</h6>
+                            <p class="mb-0 small text-muted">Please visit your nearest branch or contact customer support.</p>
+                        </div>
+                        <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-primary">
+                            <i class="bi bi-house-door"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Summary -->
+            <div class="card border-0 shadow-sm" style="background: white;">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 text-dark"><i class="bi bi-bar-chart"></i> Account Summary</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center g-3">
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <i class="bi bi-wallet2 text-primary" style="font-size: 2rem;"></i>
+                                <h6 class="mt-2 text-muted">Total Accounts</h6>
+                                <h4 class="text-primary">@Model.Accounts.Count()</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <i class="bi bi-safe text-warning" style="font-size: 2rem;"></i>
+                                <h6 class="mt-2 text-muted">Fixed Deposits</h6>
+                                <h4 class="text-warning">@Model.FixedDepositAccounts.Count()</h4>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 bg-light rounded">
+                                <i class="bi bi-cash-coin text-danger" style="font-size: 2rem;"></i>
+                                <h6 class="mt-2 text-muted">Active Loans</h6>
+                                <h4 class="text-danger">@Model.LoanAccounts.Count()</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5568d3 0%, #66398b 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    }
+</style>

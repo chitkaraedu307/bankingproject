@@ -1,0 +1,180 @@
+﻿@{
+    ViewBag.Title = "Open Account";
+}
+
+<div class="container py-4">
+    <h3>Open Account</h3>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    <!-- FD Interest Rates Reference Card -->
+    <div class="card border-info mb-4">
+        <div class="card-header bg-info text-white">
+            <i class="bi bi-percent"></i> <strong>Fixed Deposit Interest Rates</strong>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered mb-2">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tenure</th>
+                            <th>General Rate</th>
+                            <th>Senior Citizen Rate (60+)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Up to 1 year</strong> (0-365 days)</td>
+                            <td><span class="badge bg-primary">6.0%</span></td>
+                            <td><span class="badge bg-success">6.5%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 to 2 years</strong> (366-730 days)</td>
+                            <td><span class="badge bg-primary">7.0%</span></td>
+                            <td><span class="badge bg-success">7.5%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>More than 2 years</strong> (731+ days)</td>
+                            <td><span class="badge bg-primary">8.0%</span></td>
+                            <td><span class="badge bg-success">8.5%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <small class="text-muted">
+                <i class="bi bi-info-circle"></i> 
+                <strong>Minimum Deposit:</strong> ₹10,000 | 
+                <strong>Minimum Tenure:</strong> 7 days | 
+                <strong>Senior Citizen Bonus:</strong> +0.5% additional interest
+            </small>
+        </div>
+    </div>
+
+    <div class="row gy-4">
+        <!-- Open Savings -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-light">Open Savings Account</div>
+                <div class="card-body">
+                    @using (Html.BeginForm("OpenSavings", "Employee", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <label class="form-label">Customer PAN</label>
+                            <input type="text" name="pan" class="form-control pan-input" 
+                                   pattern="[A-Z]{4}[0-9]{4}[A-Z]{2}"
+                                   maxlength="10"
+                                   style="text-transform:uppercase"
+                                   title="PAN format: 4 letters + 4 digits + 2 letters"
+                                   placeholder="ABCD1234EF"
+                                   required />
+                            <small class="text-muted">Format: ABCD1234EF</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Initial Deposit (min ₹1,000)</label>
+                            <input type="number" name="initialDeposit" class="form-control" step="0.01" min="1000" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Open Savings</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Fixed Deposit -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    Open Fixed Deposit
+                    <i class="bi bi-info-circle text-info" title="Minimum: ₹10,000, Min tenure: 7 days"></i>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("OpenFixedDeposit", "Employee", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <label class="form-label">Customer PAN</label>
+                            <input type="text" name="pan" class="form-control pan-input" 
+                                   pattern="[A-Z]{4}[0-9]{4}[A-Z]{2}"
+                                   maxlength="10"
+                                   style="text-transform:uppercase"
+                                   title="PAN format: 4 letters + 4 digits + 2 letters"
+                                   placeholder="ABCD1234EF"
+                                   required />
+                            <small class="text-muted">Format: ABCD1234EF</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Amount <span class="text-danger">*</span></label>
+                            <input type="number" name="amount" class="form-control" step="0.01" min="10000" required />
+                            <small class="text-muted">Minimum: ₹10,000</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" name="startDate" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">End Date</label>
+                            <input type="date" name="endDate" class="form-control" min="@DateTime.Today.AddDays(7).ToString("yyyy-MM-dd")" required />
+                            <small class="text-muted">Min 7 days from start</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Open FD</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Loan -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-light">Sanction Loan</div>
+                <div class="card-body">
+                    @using (Html.BeginForm("OpenLoan", "Employee", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <label class="form-label">Customer PAN</label>
+                            <input type="text" name="pan" class="form-control pan-input" 
+                                   pattern="[A-Z]{4}[0-9]{4}[A-Z]{2}"
+                                   maxlength="10"
+                                   style="text-transform:uppercase"
+                                   title="PAN format: 4 letters + 4 digits + 2 letters"
+                                   placeholder="ABCD1234EF"
+                                   required />
+                            <small class="text-muted">Format: ABCD1234EF</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Loan Amount (min ₹10,000)</label>
+                            <input type="number" name="loanAmount" class="form-control" step="0.01" min="10000" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Tenure (months)</label>
+                            <input type="number" name="tenureMonths" class="form-control" min="1" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Customer Monthly Take-home</label>
+                            <input type="number" name="monthlyIncome" class="form-control" step="0.01" min="0" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Sanction Loan</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Force uppercase for all PAN inputs
+    document.addEventListener('DOMContentLoaded', function() {
+        var panInputs = document.querySelectorAll('.pan-input');
+        panInputs.forEach(function(input) {
+            input.addEventListener('input', function(e) {
+                this.value = this.value.toUpperCase();
+            });
+        });
+    });
+</script>

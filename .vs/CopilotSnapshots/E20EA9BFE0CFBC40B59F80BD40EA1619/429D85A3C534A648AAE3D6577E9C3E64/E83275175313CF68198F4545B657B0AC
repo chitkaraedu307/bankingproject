@@ -1,0 +1,83 @@
+﻿@model BankApp.DAL.Customer
+@{
+    ViewBag.Title = "Add Customer";
+}
+<div class="container py-4">
+    <h3>Add Customer</h3>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.CustName)
+                @Html.TextBoxFor(m => m.CustName, new { 
+                    @class = "form-control", 
+                    required = "required",
+                    pattern = "[A-Za-z ]+",
+                    title = "Name should contain only alphabets and spaces",
+                    placeholder = "Enter full name (alphabets only)"
+                })
+                <small class="text-muted">Alphabets and spaces only</small>
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.DOB)
+                @Html.TextBoxFor(m => m.DOB, new { @type = "date", @class = "form-control", required = "required" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Pan)
+                @Html.TextBoxFor(m => m.Pan, new { 
+                    @class = "form-control", 
+                    required = "required",
+                    pattern = "[A-Z]{4}[0-9]{4}[A-Z]{2}",
+                    maxlength = "10",
+                    style = "text-transform:uppercase",
+                    title = "PAN format: 4 letters + 4 digits + 2 letters (e.g., ABCD1234EF)",
+                    placeholder = "ABCD1234EF"
+                })
+                <small class="text-muted">Format: 4 letters + 4 digits + 2 letters (e.g., ABCD1234EF)</small>
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.PhoneNumber)
+                @Html.TextBoxFor(m => m.PhoneNumber, new { 
+                    @class = "form-control",
+                    pattern = "[0-9]{10}",
+                    maxlength = "10",
+                    title = "Phone number must be exactly 10 digits",
+                    placeholder = "1234567890"
+                })
+                <small class="text-muted">10 digits only</small>
+            </div>
+            <div class="col-12">
+                @Html.LabelFor(m => m.Address)
+                @Html.TextAreaFor(m => m.Address, new { @class = "form-control", rows = "2" })
+            </div>
+            <div class="col-md-6">
+                @Html.LabelFor(m => m.Password)
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control" })
+                <small class="text-muted">If left blank a default password will be assigned.</small>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">Save Customer</button>
+                <a href="@Url.Action("Customers", "Manager")" class="btn btn-secondary ms-2">Cancel</a>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    // Force uppercase for PAN input
+    document.addEventListener('DOMContentLoaded', function() {
+        var panInput = document.querySelector('input[name="Pan"]');
+        if (panInput) {
+            panInput.addEventListener('input', function(e) {
+                this.value = this.value.toUpperCase();
+            });
+        }
+    });
+</script>

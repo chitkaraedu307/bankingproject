@@ -1,0 +1,23 @@
+﻿
+@{
+    ViewBag.Title = "Manager Add (helper)";
+}
+<div class="container py-4">
+    <h3>Manager Add</h3>
+    <div class="alert alert-warning">
+        The ambiguous 'Add' page under Manager is deprecated to avoid confusion.
+    </div>
+
+    <p>
+        Use the dedicated pages below:
+    </p>
+
+    <ul>
+        <li>@Html.ActionLink("Add Customer", "Add", "Customer")</li>
+        <li>@Html.ActionLink("Add Employee", "AddEmployee", "Manager")</li>
+    </ul>
+
+    <p>
+        You can safely remove or rename this file to avoid accidental usage.
+    </p>
+</div>

@@ -1,0 +1,240 @@
+﻿@{
+    ViewBag.Title = "Open Account";
+    var role = (Session["Role"] ?? string.Empty).ToString().ToUpperInvariant();
+}
+
+<div class="container py-4">
+    <h3>Open Account</h3>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">@TempData["Message"]</div>
+    }
+
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> <strong>Opened By:</strong> @Session["UserName"] (Manager)
+    </div>
+
+    <div class="row mb-4">
+        <!-- FD Interest Rates Reference Card -->
+        <div class="col-md-6">
+            <div class="card border-info h-100">
+                <div class="card-header bg-info text-white">
+                    <i class="bi bi-percent"></i> <strong>Fixed Deposit Interest Rates</strong>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-2">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tenure</th>
+                                    <th>General Rate</th>
+                                    <th>Senior Citizen (60+)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Up to 1 year</strong></td>
+                                    <td><span class="badge bg-primary">6.0%</span></td>
+                                    <td><span class="badge bg-success">6.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1 to 2 years</strong></td>
+                                    <td><span class="badge bg-primary">7.0%</span></td>
+                                    <td><span class="badge bg-success">7.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>More than 2 years</strong></td>
+                                    <td><span class="badge bg-primary">8.0%</span></td>
+                                    <td><span class="badge bg-success">8.5%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle"></i> 
+                        <strong>Min Deposit:</strong> ₹10,000 | <strong>Min Tenure:</strong> 7 days
+                    </small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Interest Rates Reference Card -->
+        <div class="col-md-6">
+            <div class="card border-warning h-100">
+                <div class="card-header bg-warning text-dark">
+                    <i class="bi bi-cash-coin"></i> <strong>Loan Interest Rates</strong>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered mb-2">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Loan Amount</th>
+                                    <th>Interest Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Up to ₹5 lakhs</strong></td>
+                                    <td><span class="badge bg-danger">10.0%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>₹5 lakhs to ₹10 lakhs</strong></td>
+                                    <td><span class="badge bg-warning text-dark">9.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Above ₹10 lakhs</strong></td>
+                                    <td><span class="badge bg-success">9.0%</span></td>
+                                </tr>
+                                <tr class="table-info">
+                                    <td><strong>Senior Citizens (60+)</strong></td>
+                                    <td><span class="badge bg-info">9.5%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="alert alert-warning mb-0 py-2">
+                        <small>
+                            <i class="bi bi-exclamation-triangle"></i> 
+                            <strong>Rules:</strong><br/>
+                            • Min Loan: ₹10,000<br/>
+                            • EMI ≤ 60% of monthly income<br/>
+                            • Senior citizens: Max ₹1 lakh
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row gy-4">
+        <!-- Open Savings -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-light">Open Savings Account</div>
+                <div class="card-body">
+                    @using (Html.BeginForm("OpenSavings", "Manager", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <label class="form-label">Customer PAN</label>
+                            <input type="text" name="pan" class="form-control pan-input" 
+                                   pattern="[A-Z]{4}[0-9]{4}[A-Z]{2}"
+                                   maxlength="10"
+                                   style="text-transform:uppercase"
+                                   title="PAN format: 4 letters + 4 digits + 2 letters"
+                                   placeholder="ABCD1234EF"
+                                   required />
+                            <small class="text-muted">Format: ABCD1234EF</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Initial Deposit (min ₹1,000)</label>
+                            <input type="number" name="initialDeposit" class="form-control" step="0.01" min="1000" required />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Open Savings</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Fixed Deposit -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    Open Fixed Deposit
+                    <i class="bi bi-info-circle text-info" title="Minimum: ₹10,000, Min tenure: 7 days"></i>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("OpenFixedDeposit", "Manager", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <label class="form-label">Customer PAN</label>
+                            <input type="text" name="pan" class="form-control pan-input" 
+                                   pattern="[A-Z]{4}[0-9]{4}[A-Z]{2}"
+                                   maxlength="10"
+                                   style="text-transform:uppercase"
+                                   title="PAN format: 4 letters + 4 digits + 2 letters"
+                                   placeholder="ABCD1234EF"
+                                   required />
+                            <small class="text-muted">Format: ABCD1234EF</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Amount <span class="text-danger">*</span></label>
+                            <input type="number" name="amount" class="form-control" step="0.01" min="10000" required />
+                            <small class="text-muted">Minimum: ₹10,000</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" name="startDate" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">End Date</label>
+                            <input type="date" name="endDate" class="form-control" min="@DateTime.Today.AddDays(7).ToString("yyyy-MM-dd")" required />
+                            <small class="text-muted">Min 7 days from start</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Open FD</button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Loan -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    Sanction Loan
+                    <i class="bi bi-info-circle text-warning" title="Minimum: ₹10,000, EMI ≤ 60% of income"></i>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("OpenLoan", "Manager", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <label class="form-label">Customer PAN</label>
+                            <input type="text" name="pan" class="form-control pan-input" 
+                                   pattern="[A-Z]{4}[0-9]{4}[A-Z]{2}"
+                                   maxlength="10"
+                                   style="text-transform:uppercase"
+                                   title="PAN format: 4 letters + 4 digits + 2 letters"
+                                   placeholder="ABCD1234EF"
+                                   required />
+                            <small class="text-muted">Format: ABCD1234EF</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Loan Amount <span class="text-danger">*</span></label>
+                            <input type="number" name="loanAmount" class="form-control" step="0.01" min="10000" required />
+                            <small class="text-muted">Minimum: ₹10,000</small>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Tenure (months) <span class="text-danger">*</span></label>
+                            <input type="number" name="tenureMonths" class="form-control" min="1" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Monthly Take-home <span class="text-danger">*</span></label>
+                            <input type="number" name="monthlyIncome" class="form-control" step="0.01" min="0" required />
+                            <small class="text-muted">EMI will be ≤ 60% of this</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Sanction Loan</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Force uppercase for all PAN inputs
+    document.addEventListener('DOMContentLoaded', function() {
+        var panInputs = document.querySelectorAll('.pan-input');
+        panInputs.forEach(function(input) {
+            input.addEventListener('input', function(e) {
+                this.value = this.value.toUpperCase();
+            });
+        });
+    });
+</script>

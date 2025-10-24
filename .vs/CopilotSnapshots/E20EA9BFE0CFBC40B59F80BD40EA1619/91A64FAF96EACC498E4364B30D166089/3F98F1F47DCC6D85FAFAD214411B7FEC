@@ -1,0 +1,248 @@
+﻿@{
+    ViewBag.Title = "My Accounts";
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12 mb-4">
+            <h2><i class="bi bi-wallet2"></i> My Accounts</h2>
+            <p class="text-muted">Manage all your bank accounts in one place</p>
+        </div>
+    </div>
+
+    @if (ViewBag.Accounts != null && ((IEnumerable<dynamic>)ViewBag.Accounts).Any())
+    {
+        foreach (var account in ViewBag.Accounts)
+        {
+            var accountType = (account.AccountType ?? "").ToString();
+            var accountId = account.AccountID;
+            var status = (account.Status ?? "").ToString();
+            
+            if (accountType.Contains("SAVING"))
+            {
+                var savings = account.SavingsAccount;
+                var balance = savings?.Balance ?? 0;
+                
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0"><i class="bi bi-wallet2"></i> Savings Account</h5>
+                                <small>@accountId</small>
+                            </div>
+                            <span class="badge bg-light text-dark">@status</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Current Balance</h6>
+                                    <h2 class="text-primary mb-0">₹@string.Format("{0:N2}", balance)</h2>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Account Type</h6>
+                                    <p class="mb-0 fw-bold">@accountType</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Opened On</h6>
+                                    <p class="mb-0">@account.OpenDate.ToString("dd MMM yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="@Url.Action("Transfer", "Customer")" class="btn btn-primary">
+                                <i class="bi bi-send"></i> Send Money
+                            </a>
+                            <a href="@Url.Action("Transactions", "Customer")" class="btn btn-outline-primary">
+                                <i class="bi bi-receipt"></i> View Statements
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (accountType.Contains("FIXED"))
+            {
+                var fd = account.FixedDepositAccount;
+                var amount = fd?.Amount ?? 0;
+                var roi = fd?.FD_ROI ?? 0;
+                var startDate = fd?.StartDate ?? DateTime.Now;
+                var endDate = fd?.EndDate ?? DateTime.Now;
+                var maturityAmount = fd?.MaturityAmount ?? 0;
+                var daysRemaining = (endDate - DateTime.Today).TotalDays;
+                
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0"><i class="bi bi-safe"></i> Fixed Deposit</h5>
+                                <small>@accountId</small>
+                            </div>
+                            <span class="badge bg-light text-dark">@status</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Principal Amount</h6>
+                                    <h4 class="text-danger mb-0">₹@string.Format("{0:N2}", amount)</h4>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Interest Rate</h6>
+                                    <h4 class="text-warning mb-0">@string.Format("{0:N2}", roi)%</h4>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Maturity Amount</h6>
+                                    <h4 class="text-success mb-0">₹@string.Format("{0:N2}", maturityAmount)</h4>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Days Remaining</h6>
+                                    <h4 class="text-info mb-0">@Math.Max(0, (int)daysRemaining)</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <small class="text-muted">Start Date:</small>
+                                <p class="mb-0 fw-bold">@startDate.ToString("dd MMM yyyy")</p>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted">Maturity Date:</small>
+                                <p class="mb-0 fw-bold">@endDate.ToString("dd MMM yyyy")</p>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="alert alert-info mb-0">
+                            <i class="bi bi-info-circle"></i> <strong>Interest Earned:</strong> ₹@string.Format("{0:N2}", maturityAmount - amount)
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (accountType.Contains("LOAN"))
+            {
+                var loan = account.LoanAccount;
+                var loanAmount = loan?.LoanAmount ?? 0;
+                var emiAmount = loan?.EMI ?? 0;
+                
+                // Get paid amount from ViewBag
+                var paidAmount = ((Dictionary<string, decimal>)ViewBag.LoanPaidAmounts).ContainsKey(accountId) 
+                    ? ((Dictionary<string, decimal>)ViewBag.LoanPaidAmounts)[accountId] 
+                    : 0;
+                
+                var tenure = loan?.Tenure ?? 0;
+                var roi = loan?.LoanROI ?? 0;
+                var outstanding = loanAmount - paidAmount;
+                var progressPercent = loanAmount > 0 ? (paidAmount / loanAmount) * 100 : 0;
+                
+                <div class="card border-0 shadow mb-4">
+                    <div class="card-header bg-gradient text-white py-3" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="mb-0"><i class="bi bi-cash-coin"></i> Loan Account</h5>
+                                <small>@accountId</small>
+                            </div>
+                            <span class="badge bg-light text-dark">@status</span>
+                        </div>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4 mb-3">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Loan Amount</h6>
+                                    <h4 class="text-danger mb-0">₹@string.Format("{0:N2}", loanAmount)</h4>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">EMI Amount</h6>
+                                    <h4 class="text-warning mb-0">₹@string.Format("{0:N2}", emiAmount)</h4>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Paid Amount</h6>
+                                    <h4 class="text-success mb-0">₹@string.Format("{0:N2}", paidAmount)</h4>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h6 class="text-muted mb-2">Outstanding</h6>
+                                    <h4 class="text-danger mb-0">₹@string.Format("{0:N2}", outstanding)</h4>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <small class="text-muted">Repayment Progress</small>
+                                <small class="text-muted">@string.Format("{0:N1}", progressPercent)%</small>
+                            </div>
+                            <div class="progress" style="height: 12px;">
+                                <div class="progress-bar bg-success" role="progressbar" 
+                                     style="width: @progressPercent%" 
+                                     aria-valuenow="@progressPercent" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <small class="text-muted">Tenure:</small>
+                                <p class="mb-0 fw-bold">@tenure months</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">Interest Rate:</small>
+                                <p class="mb-0 fw-bold">@string.Format("{0:N2}", roi)%</p>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted">Opened On:</small>
+                                <p class="mb-0 fw-bold">@account.OpenDate.ToString("dd MMM yyyy")</p>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="d-flex gap-2 justify-content-center">
+                            <a href="@Url.Action("PayEMI", "Customer")" class="btn btn-warning">
+                                <i class="bi bi-credit-card"></i> Pay EMI
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    }
+    else
+    {
+        <div class="card border-0 shadow">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: #ccc;"></i>
+                <h4 class="mt-3 text-muted">No Accounts Found</h4>
+                <p class="text-muted">You don't have any active accounts yet.</p>
+                <a href="@Url.Action("OpenFD", "Customer")" class="btn btn-primary">
+                    <i class="bi bi-piggy-bank"></i> Open Fixed Deposit
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .card {
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+</style>

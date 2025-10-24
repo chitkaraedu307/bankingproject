@@ -1,0 +1,193 @@
+﻿
+using BankApp.DAL;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Text.RegularExpressions;
+
+namespace BankApp.BLL
+{
+    public class CustomerManager
+    {
+        private readonly Repository<Customer> repo = new Repository<Customer>();
+
+        public IEnumerable<Customer> GetAllCustomers()
+        {
+            return repo.GetAll().OrderByDescending(c => c.CustId);
+        }
+
+        public Customer GetCustomerById(string id)
+        {
+            return repo.GetById(id);
+        }
+
+        public string AddCustomer(Customer cust)
+        {
+            // Normalize and validate PAN
+            var normalizedPan = (cust?.Pan ?? string.Empty).Trim().ToUpperInvariant();
+            if (string.IsNullOrEmpty(normalizedPan))
+                return "PAN is required.";
+
+            // Check existing customers
+            if (repo.GetAll().Any(c => !string.IsNullOrWhiteSpace(c.Pan) &&
+                                       string.Equals(c.Pan.Trim(), normalizedPan, StringComparison.OrdinalIgnoreCase)))
+                return "Customer with this PAN already exists.";
+
+            // Cross-entity check: employees
+            var empRepo = new Repository<Employee>();
+            if (empRepo.GetAll().Any(e => !string.IsNullOrWhiteSpace(e.Pan) &&
+                                         string.Equals(e.Pan.Trim(), normalizedPan, StringComparison.OrdinalIgnoreCase)))
+                return "An employee with this PAN already exists.";
+
+            if (string.IsNullOrWhiteSpace(cust.Password))
+            {
+                cust.Password = "Pass@123";
+            }
+
+            cust.Pan = normalizedPan;
+            cust.CustId = GenerateCustomerId();
+            repo.Insert(cust);
+            repo.Save();
+
+            // Create corresponding UserLogin record (set Role and ReferenceID)
+            try
+            {
+                var userRepo = new Repository<UserLogin>();
+                bool exists = userRepo.GetAll().Any(u => !string.IsNullOrWhiteSpace(u.UserID) &&
+                                                         u.UserID.Trim().Equals(cust.CustId, StringComparison.OrdinalIgnoreCase));
+                if (!exists)
+                {
+                    var user = new UserLogin
+                    {
+                        UserID = cust.CustId,
+                        UserName = cust.CustId,   // set username to CustId
+                        PasswordHash = cust.Password,    // replace with a hash in production
+                        Role = "CUSTOMER",
+                        ReferenceID = cust.CustId
+                    };
+                    userRepo.Insert(user);
+                    userRepo.Save();
+                }
+            }
+            catch
+            {
+                // log in real app; do not break primary operation
+            }
+
+            return "Customer created successfully.";
+        }
+
+        public string UpdateCustomer(Customer cust)
+        {
+            repo.Update(cust);
+            repo.Save();
+            return "Customer updated successfully.";
+        }
+
+        // Updated: return message and guard against FK / open accounts
+        public string DeleteCustomer(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+                return "Invalid customer id.";
+
+            var cleanedId = id.Replace("\u00A0", " ").Trim();
+
+            try
+            {
+                // Check for open accounts referencing this customer
+                var accountRepo = new Repository<Account>();
+                var openAccounts = accountRepo.GetAll()
+                    .Where(a => (a.CustomerID ?? string.Empty).Trim().Equals(cleanedId, StringComparison.OrdinalIgnoreCase)
+                                && (a.Status ?? string.Empty).Trim().Equals("OPEN", StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                if (openAccounts.Any())
+                {
+                    // Build a concise breakdown by account type
+                    var groups = openAccounts
+                        .GroupBy(a => (a.AccountType ?? "UNKNOWN").Trim())
+                        .Select(g => $"{g.Count()} {g.Key}(IDs: {string.Join(", ", g.Select(x => x.AccountID))})");
+
+                    var summary = string.Join("; ", groups);
+                    return $"Cannot delete customer {cleanedId}. There are {openAccounts.Count} open account(s): {summary}. Close those accounts before deletion.";
+                }
+
+                // remove corresponding user login if present
+                try
+                {
+                    var userRepo = new Repository<UserLogin>();
+                    var user = userRepo.GetAll().FirstOrDefault(u => (u.ReferenceID ?? string.Empty).Trim().Equals(cleanedId, StringComparison.OrdinalIgnoreCase));
+                    if (user != null)
+                    {
+                        userRepo.Delete(user.UserID);
+                        userRepo.Save();
+                    }
+                }
+                catch
+                {
+                    // log in real app; continue with deletion of customer
+                }
+
+                // safe to delete customer
+                repo.Delete(cleanedId);
+                repo.Save();
+                return "Customer deleted successfully.";
+            }
+            catch (Exception ex)
+            {
+                // return friendly message; log exception in real app
+                return "Failed to delete customer. " + ex.Message;
+            }
+        }
+
+        public IEnumerable<Customer> Search(string keyword)
+        {
+            return repo.GetAll()
+                .Where(c => (c.CustName ?? string.Empty).Contains(keyword) || (c.Pan ?? string.Empty).Contains(keyword))
+                .OrderBy(c => c.CustName);
+        }
+
+        private string GenerateCustomerId()
+        {
+            // New format: MLA + 4 digits (e.g. MLA0001)
+            // Strategy: parse numeric portions from existing CustId values and pick max + 1.
+            // Handles existing IDs with or without MLA prefix, trims NBSPs.
+            var allIds = repo.GetAll().Select(c => (c.CustId ?? string.Empty).Replace("\u00A0", " ").Trim());
+
+            int max = 0;
+            var rxMla = new Regex(@"MLA\s*(\d+)", RegexOptions.IgnoreCase);
+            var rxAnyDigits = new Regex(@"\d+");
+
+            foreach (var raw in allIds)
+            {
+                if (string.IsNullOrWhiteSpace(raw)) continue;
+
+                // Prefer MLA-prefixed numbers
+                var m = rxMla.Match(raw);
+                if (m.Success && int.TryParse(m.Groups[1].Value, out int valMla))
+                {
+                    if (valMla > max) max = valMla;
+                    continue;
+                }
+
+                // Fallback: any digits in the id (take the last matched group)
+                var matches = rxAnyDigits.Matches(raw);
+                if (matches.Count > 0)
+                {
+                    var last = matches[matches.Count - 1].Value;
+                    if (int.TryParse(last, out int valAny) && valAny > max)
+                        max = valAny;
+                }
+            }
+
+            int next = max + 1;
+            if (next > 9999) // expand digits if needed
+            {
+                return "MLA" + next.ToString();
+            }
+            return "MLA" + next.ToString("0000");
+        }
+    }
+}

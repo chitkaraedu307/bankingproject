@@ -1,0 +1,113 @@
+﻿
+using BankApp.BLL;
+using BankApp.DAL;
+using System.Web.Mvc;
+using System.Linq;
+
+
+
+namespace BankApp.UI.Controllers
+{
+    public class CustomerController : Controller
+    {
+        private readonly CustomerManager manager = new CustomerManager();
+
+        public ActionResult Dashboard()
+        {
+            ViewBag.User = Session["UserName"];
+            return View();
+        }
+
+        public ActionResult List(string searchTerm = "")
+        {
+            var data = string.IsNullOrEmpty(searchTerm)
+                ? manager.GetAllCustomers()
+                : manager.Search(searchTerm);
+
+            ViewBag.SearchTerm = searchTerm;
+            return View(data);
+        }
+
+        public ActionResult Add()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Add(Customer model)
+        {
+            if (ModelState.IsValid)
+            {
+                string msg = manager.AddCustomer(model);
+                TempData["Message"] = msg;
+                return RedirectToAction("List");
+            }
+            return View(model);
+        }
+
+        // Robust lookup helper to handle padded CHAR ids and NBSPs
+        private Customer FindByIdRobust(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return null;
+
+            var cleaned = id.Replace("\u00A0", " ").Trim();
+
+            // Try direct find first
+            var direct = manager.GetCustomerById(cleaned);
+            if (direct != null) return direct;
+
+            // Fallback: match trimmed stored IDs (handles CHAR padding)
+            return manager.GetAllCustomers()
+                          .FirstOrDefault(c => (c.CustId ?? string.Empty).Replace("\u00A0", " ").Trim()
+                                                .Equals(cleaned, System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        public ActionResult Edit(string id)
+        {
+            var cust = FindByIdRobust(id);
+            if (cust == null) return HttpNotFound();
+            return View(cust);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Customer model)
+        {
+            if (ModelState.IsValid)
+            {
+                manager.UpdateCustomer(model);
+                TempData["Message"] = "Updated successfully!";
+                return RedirectToAction("List");
+            }
+            return View(model);
+        }
+
+        public ActionResult Delete(string id)
+        {
+            var cust = FindByIdRobust(id);
+            if (cust == null) return HttpNotFound();
+
+            var msg = manager.DeleteCustomer((cust.CustId ?? string.Empty).Replace("\u00A0", " ").Trim());
+            TempData["Message"] = msg;
+            return RedirectToAction("List");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(string id)
+        {
+            // Optional: If you prefer POST for deletes, you can call DeleteCustomer here instead.
+            var msg = manager.DeleteCustomer((id ?? string.Empty).Replace("\u00A0", " ").Trim());
+            TempData["Message"] = msg;
+            return RedirectToAction("List");
+        }
+
+        public ActionResult Details(string id)
+        {
+            var cust = FindByIdRobust(id);
+            if (cust == null) return HttpNotFound();
+            return View(cust);
+        }
+    }
+}

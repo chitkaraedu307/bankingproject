@@ -1,0 +1,86 @@
+﻿
+@{
+    ViewBag.Title = "Reset Password";
+}
+
+<style>
+    .reset-page {
+        max-width: 520px;
+        margin: 3rem auto;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1rem;
+    }
+
+        .brand svg {
+            width: 42px;
+            height: 42px;
+        }
+
+    .card-reset {
+        padding: 1.5rem;
+        border-radius: .5rem;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+</style>
+
+<div class="container reset-page">
+    <div class="brand">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <polygon points="32,6 4,22 60,22" fill="#0d6efd" />
+            <rect x="10" y="22" width="44" height="32" rx="2" ry="2" fill="#ffffff" stroke="#0d6efd" stroke-width="2" />
+            <rect x="16" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="29" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="42" y="28" width="6" height="20" fill="#0d6efd" />
+            <rect x="28" y="36" width="8" height="14" fill="#6c757d" />
+            <rect x="4" y="54" width="56" height="4" fill="#0d6efd" />
+        </svg>
+        <div>
+            <h4 class="mb-0">BankManager</h4>
+            <small class="text-muted">Reset your password</small>
+        </div>
+    </div>
+
+    <div class="card card-reset">
+        <h5 class="mb-3">Reset password</h5>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                @foreach (var key in ViewData.ModelState.Keys)
+                {
+                    foreach (var err in ViewData.ModelState[key].Errors)
+                    {
+                        <div>@err.ErrorMessage</div>
+                    }
+                }
+            </div>
+        }
+
+        @using (Html.BeginForm("ResetPassword", "Login", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input name="username" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">New password</label>
+                <input name="newPassword" type="password" class="form-control" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Confirm password</label>
+                <input name="confirmPassword" type="password" class="form-control" required />
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <a href="@Url.Action("Index", "Login")" class="btn btn-secondary">Back to login</a>
+                <button type="submit" class="btn btn-primary">Reset Password</button>
+            </div>
+        }
+    </div>
+</div>

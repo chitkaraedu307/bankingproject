@@ -1,0 +1,228 @@
+﻿using BankApp.BLL;
+using BankApp.DAL;
+using System.Web.Mvc;
+using System.Linq;
+using System;
+using System.Data.Entity;
+
+namespace BankApp.UI.Controllers
+{
+    public class CustomerController : Controller
+    {
+        private readonly CustomerManager manager = new CustomerManager();
+        private readonly BankDBEntities1 db = new BankDBEntities1();
+
+        public ActionResult Dashboard()
+        {
+            if (Session["Role"] == null || Session["Role"].ToString() != "CUSTOMER")
+                return RedirectToAction("Index", "Login");
+
+            ViewBag.User = Session["UserName"];
+            var customerId = (Session["ReferenceID"] ?? "").ToString().Trim();
+
+            if (!string.IsNullOrEmpty(customerId))
+            {
+                // Get all accounts for this customer
+                var accounts = db.Accounts
+                    .Include(a => a.SavingsAccount)
+                    .Include(a => a.FixedDepositAccount)
+                    .Include(a => a.LoanAccount)
+                    .Where(a => a.CustomerID.Trim() == customerId && a.Status == "OPEN")
+                    .ToList();
+
+                ViewBag.Accounts = accounts;
+
+                // Calculate total balance
+                decimal totalBalance = 0;
+                decimal savingsBalance = 0;
+                decimal totalFD = 0;
+                decimal totalLoanOutstanding = 0;
+                int fdCount = 0;
+                int loanCount = 0;
+                string savingsAccountId = null;
+
+                foreach (var acc in accounts)
+                {
+                    if (acc.AccountType != null && acc.AccountType.Contains("SAVING") && acc.SavingsAccount != null)
+                    {
+                        savingsBalance = acc.SavingsAccount.Balance ?? 0;
+                        totalBalance += savingsBalance;
+                        savingsAccountId = acc.AccountID;
+                    }
+                    else if (acc.AccountType != null && acc.AccountType.Contains("FIXED") && acc.FixedDepositAccount != null)
+                    {
+                        var fdAmount = acc.FixedDepositAccount.Amount ?? 0;
+                        totalFD += fdAmount;
+                        totalBalance += fdAmount;
+                        fdCount++;
+                    }
+                    else if (acc.AccountType != null && acc.AccountType.Contains("LOAN") && acc.LoanAccount != null)
+                    {
+                        var loanOutstanding = (acc.LoanAccount.LoanAmount ?? 0) - (acc.LoanAccount.EMIPaid ?? 0);
+                        totalLoanOutstanding += loanOutstanding;
+                        loanCount++;
+                    }
+                }
+
+                ViewBag.TotalBalance = totalBalance;
+                ViewBag.SavingsBalance = savingsBalance;
+                ViewBag.SavingsAccountId = savingsAccountId;
+                ViewBag.TotalFD = totalFD;
+                ViewBag.FDCount = fdCount;
+                ViewBag.TotalLoanOutstanding = totalLoanOutstanding;
+                ViewBag.LoanCount = loanCount;
+
+                // Get recent transactions (last 5 from savings account)
+                if (!string.IsNullOrEmpty(savingsAccountId))
+                {
+                    var recentTransactions = db.SavingsTransactions
+                        .Where(t => t.SBAccountID.Trim() == savingsAccountId)
+                        .OrderByDescending(t => t.TransactionDate)
+                        .Take(5)
+                        .ToList();
+                    ViewBag.RecentTransactions = recentTransactions;
+                }
+            }
+
+            return View();
+        }
+
+        public ActionResult List(string searchTerm = "")
+        {
+            var data = string.IsNullOrEmpty(searchTerm)
+                ? manager.GetAllCustomers()
+                : manager.Search(searchTerm);
+
+            ViewBag.SearchTerm = searchTerm;
+            return View(data);
+        }
+
+        public ActionResult Add()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Add(Customer model)
+        {
+            if (ModelState.IsValid)
+            {
+                string msg = manager.AddCustomer(model);
+                
+                // Always show message on Add page (whether success or error)
+                TempData["Message"] = msg;
+                
+                // Check if the operation was successful
+                if (msg.Contains("successfully"))
+                {
+                    // Success - stay on Add page with cleared form for next customer
+                    return RedirectToAction("Add");
+                }
+                else
+                {
+                    // Operation failed (age validation, duplicate PAN, etc.)
+                    // Show error on the Add page with form data preserved
+                    return View(model);
+                }
+            }
+            return View(model);
+        }
+
+        // Robust lookup helper to handle padded CHAR ids and NBSPs
+        private Customer FindByIdRobust(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return null;
+
+            var cleaned = id.Replace("\u00A0", " ").Trim();
+
+            // Try direct find first
+            var direct = manager.GetCustomerById(cleaned);
+            if (direct != null) return direct;
+
+            // Fallback: match trimmed stored IDs (handles CHAR padding)
+            return manager.GetAllCustomers()
+                          .FirstOrDefault(c => (c.CustId ?? string.Empty).Replace("\u00A0", " ").Trim()
+                                                .Equals(cleaned, System.StringComparison.OrdinalIgnoreCase));
+        }
+
+        public ActionResult Edit(string id)
+        {
+            var cust = FindByIdRobust(id);
+            if (cust == null) return HttpNotFound();
+            return View(cust);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Edit(Customer model)
+        {
+            if (ModelState.IsValid)
+            {
+                manager.UpdateCustomer(model);
+                TempData["Message"] = "Updated successfully!";
+                return RedirectToAction("List");
+            }
+            return View(model);
+        }
+
+        public ActionResult Delete(string id)
+        {
+            var cust = FindByIdRobust(id);
+            if (cust == null) return HttpNotFound();
+
+            var msg = manager.DeleteCustomer((cust.CustId ?? string.Empty).Replace("\u00A0", " ").Trim());
+            TempData["Message"] = msg;
+            return RedirectToAction("List");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(string id, string returnUrl = null)
+        {
+            var msg = manager.DeleteCustomer((id ?? string.Empty).Replace("\u00A0", " ").Trim());
+            TempData["Message"] = msg;
+            
+            // If returnUrl is provided, redirect there; otherwise go to List
+            if (!string.IsNullOrEmpty(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+            
+            return RedirectToAction("List");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(string id)
+        {
+            // Optional: If you prefer POST for deletes, you can call DeleteCustomer here instead.
+            var msg = manager.DeleteCustomer((id ?? string.Empty).Replace("\u00A0", " ").Trim());
+            TempData["Message"] = msg;
+            return RedirectToAction("List");
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteConfirmed(string id, string returnUrl = null)
+        {
+            var msg = manager.DeleteCustomer((id ?? string.Empty).Replace("\u00A0", " ").Trim());
+            TempData["Message"] = msg;
+            
+            // If returnUrl is provided, redirect there; otherwise go to List
+            if (!string.IsNullOrEmpty(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+            
+            return RedirectToAction("List");
+        }
+
+        public ActionResult Details(string id)
+        {
+            var cust = FindByIdRobust(id);
+            if (cust == null) return HttpNotFound();
+            return View(cust);
+        }
+    }
+}

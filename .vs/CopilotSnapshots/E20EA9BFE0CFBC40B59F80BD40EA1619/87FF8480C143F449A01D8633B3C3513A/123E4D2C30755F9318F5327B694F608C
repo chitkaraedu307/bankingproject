@@ -1,0 +1,30 @@
+﻿@{
+    ViewBag.Title = "Employee Dashboard";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center text-success mb-4">Employee Dashboard</h2>
+
+        <p class="text-center mb-4">
+            Welcome, <strong>@ViewBag.User</strong> 👋
+        </p>
+
+        <div class="text-center mb-4">
+            <a href="@Url.Action("List", "Customer")" class="btn btn-outline-primary btn-lg m-2">Manage Customers</a>
+            <a href="@Url.Action("Add", "Customer")" class="btn btn-outline-success btn-lg m-2">Add Customer</a>
+            <a href="@Url.Action("AccountClose", "Employee")" class="btn btn-outline-danger btn-lg m-2">Close Accounts</a>
+            <a href="@Url.Action("Transactions", "Employee")" class="btn btn-outline-secondary btn-lg m-2">Transactions</a>
+            <a href="@Url.Action("OpenAccount", "Employee")" class="btn btn-outline-info btn-lg m-2"> Open Account </a>
+            <a href="@Url.Action("DepositWithdraw", "Employee")" class="btn btn-outline-info btn-lg m-2">Deposit / Withdraw</a>
+            <a href="@Url.Action("Index", "Login")" class="btn btn-outline-danger btn-lg m-2">Logout</a>
+           
+            
+            </a>
+        </div>
+
+        <hr />
+
+       
+    </div>
+</div>

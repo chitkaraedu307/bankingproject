@@ -1,0 +1,65 @@
+﻿using System;
+
+namespace BankApp.BLL
+{
+    public static class BankRules
+    {
+        // Generate account ids: prefixes e.g. SB00001, FD00001, LN00001
+        public static string GenerateAccountId(string prefix, int nextNumber)
+        {
+            return $"{prefix}{nextNumber:D5}"; // e.g. SB00001
+        }
+
+        public static int CalculateAge(DateTime dob)
+        {
+            var today = DateTime.Today;
+            int age = today.Year - dob.Year;
+            if (dob > today.AddYears(-age)) age--;
+            return age;
+        }
+
+        // FD ROI
+        public static decimal GetFdRoi(int tenureYears, bool isSenior)
+        {
+            decimal roi;
+            if (tenureYears <= 1) roi = 6m;
+            else if (tenureYears <= 2) roi = 7m;
+            else roi = 8m;
+            if (isSenior) roi += 0.5m;
+            return roi;
+        }
+
+        // Loan ROI
+        public static decimal GetLoanRoi(decimal loanAmount, bool isSenior)
+        {
+            if (isSenior)
+                return 9.5m; // as per rules for seniors, and limit check elsewhere
+            if (loanAmount <= 500000m) return 10m;
+            if (loanAmount <= 1000000m) return 9.5m;
+            return 9m;
+        }
+
+        // EMI formula: EMI = [P * r * (1+r)^n] / [(1+r)^n - 1]
+        // r = monthly interest rate (decimal), n = number of months
+        public static decimal CalculateEmi(decimal principal, decimal annualRoiPercent, int tenureMonths)
+        {
+            if (tenureMonths <= 0) return 0;
+            decimal monthlyR = annualRoiPercent / 100m / 12m;
+            double r = (double)monthlyR;
+            double P = (double)principal;
+            double n = (double)tenureMonths;
+            double emi = (P * r * Math.Pow(1 + r, n)) / (Math.Pow(1 + r, n) - 1);
+            return (decimal)emi;
+        }
+
+        // FD maturity compound interest (Annually compounding for simplicity)
+        public static decimal CalculateFdMaturity(decimal principal, decimal annualRoiPercent, int tenureYears, int compoundingPerYear = 1)
+        {
+            double P = (double)principal;
+            double r = (double)annualRoiPercent / 100.0;
+            double n = tenureYears * compoundingPerYear;
+            double amount = P * Math.Pow(1 + r / compoundingPerYear, n);
+            return (decimal)amount;
+        }
+    }
+}

@@ -1,0 +1,98 @@
+﻿@{
+    ViewBag.Title = "Employee Dashboard";
+}
+
+@Html.Partial("_EmployeeNav")
+
+<div class="container py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="text-primary mb-3">
+                        <i class="bi bi-speedometer2"></i> Employee Dashboard
+                    </h2>
+                    <p class="lead mb-4">
+                        Welcome, <strong>@ViewBag.User</strong> 👋
+                    </p>
+
+                    <!-- Quick Actions -->
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-person-plus text-success" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Add Customer</h5>
+                                    <p class="card-text text-muted">Register new customers</p>
+                                    <a href="@Url.Action("AddCustomer", "Employee")" class="btn btn-success">
+                                        Add Customer
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-bank text-primary" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Open Account</h5>
+                                    <p class="card-text text-muted">Create savings, FD, or loan accounts</p>
+                                    <a href="@Url.Action("OpenAccount", "Employee")" class="btn btn-primary">
+                                        Open Account
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-cash-stack text-warning" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Deposit/Withdraw</h5>
+                                    <p class="card-text text-muted">Process transactions</p>
+                                    <a href="@Url.Action("DepositWithdraw", "Employee")" class="btn btn-warning">
+                                        Deposit/Withdraw
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-receipt text-info" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">View Transactions</h5>
+                                    <p class="card-text text-muted">Transaction history</p>
+                                    <a href="@Url.Action("Transactions", "Employee")" class="btn btn-info">
+                                        View Transactions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-x-circle text-danger" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Close Account</h5>
+                                    <p class="card-text text-muted">Close open accounts</p>
+                                    <a href="@Url.Action("AccountClose", "Employee")" class="btn btn-danger">
+                                        Close Account
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="bi bi-people text-secondary" style="font-size: 3rem;"></i>
+                                    <h5 class="card-title mt-3">Manage Customers</h5>
+                                    <p class="card-text text-muted">View customer list</p>
+                                    <a href="@Url.Action("List", "Customer")" class="btn btn-secondary">
+                                        View Customers
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,117 @@
+﻿@{
+    var userName = Session["UserName"] ?? "User";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+}
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-success mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="@Url.Action("Dashboard", "Manager")">
+            <i class="bi bi-shield-check"></i> Manager Portal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#managerNavbar" 
+                aria-controls="managerNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="managerNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link @(currentAction == "Dashboard" ? "active" : "")" 
+                       href="@Url.Action("Dashboard", "Manager")">
+                        <i class="bi bi-house-door"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle @(currentAction == "Customers" || currentAction == "Add" || (currentController == "Customer" && currentAction == "Add") ? "active" : "")" 
+                       href="#" id="customerDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-people"></i> Customers
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="customerDropdown">
+                        <li><a class="dropdown-item" href="@Url.Action("Customers", "Manager")">
+                            <i class="bi bi-list-ul"></i> Manage Customers</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("Add", "Customer")">
+                            <i class="bi bi-person-plus"></i> Add Customer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle @(currentAction == "AddEmployee" ? "active" : "")" 
+                       href="#" id="employeeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-badge"></i> Employees
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="employeeDropdown">
+                        <li><a class="dropdown-item" href="@Url.Action("Dashboard", "Manager")">
+                            <i class="bi bi-list-ul"></i> Manage Employees</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("AddEmployee", "Manager")">
+                            <i class="bi bi-person-plus"></i> Add Employee</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle @(currentAction == "OpenAccount" || currentAction == "ManageAccounts" ? "active" : "")" 
+                       href="#" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-bank"></i> Accounts
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="accountDropdown">
+                        <li><a class="dropdown-item" href="@Url.Action("OpenAccount", "Manager")">
+                            <i class="bi bi-plus-circle"></i> Open Account</a></li>
+                        <li><a class="dropdown-item" href="@Url.Action("ManageAccounts", "Manager")">
+                            <i class="bi bi-list-check"></i> Manage Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(currentAction == "DepositWithdraw" ? "active" : "")" 
+                       href="@Url.Action("DepositWithdraw", "Manager")">
+                        <i class="bi bi-cash-stack"></i> Deposit/Withdraw
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(currentAction == "Transactions" ? "active" : "")" 
+                       href="@Url.Action("Transactions", "Manager")">
+                        <i class="bi bi-receipt"></i> Transactions
+                    </a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> @userName
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li><a class="dropdown-item" href="@Url.Action("Dashboard", "Manager")">
+                            <i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="@Url.Action("Index", "Login")">
+                            <i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    .navbar-brand {
+        font-weight: 600;
+        font-size: 1.25rem;
+    }
+    .navbar-nav .nav-link {
+        padding: 0.5rem 1rem;
+        transition: background-color 0.3s ease;
+        border-radius: 0.25rem;
+        margin: 0 0.1rem;
+    }
+    .navbar-nav .nav-link:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    .navbar-nav .nav-link.active {
+        background-color: rgba(255, 255, 255, 0.2);
+        font-weight: 600;
+    }
+    .navbar-nav .nav-link i {
+        margin-right: 0.3rem;
+    }
+    .dropdown-menu .dropdown-item i {
+        margin-right: 0.5rem;
+        width: 1.2rem;
+    }
+</style>

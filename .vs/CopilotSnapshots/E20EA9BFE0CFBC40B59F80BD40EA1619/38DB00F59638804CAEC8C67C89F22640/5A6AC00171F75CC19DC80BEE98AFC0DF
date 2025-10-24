@@ -1,0 +1,265 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+@Html.Partial("_CustomerNav")
+
+<div class="container-fluid py-4" style="background: #f8f9fa; min-height: calc(100vh - 76px);">
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="card-body py-4">
+                        <h2 class="mb-2 text-white">
+                            <i class="bi bi-sun"></i> Welcome back, <strong>@ViewBag.User</strong>!
+                        </h2>
+                        <p class="mb-0 text-white" style="opacity: 0.9;">Customer ID: @(Session["ReferenceID"] ?? "N/A") | Last Login: @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show shadow-sm" role="alert">
+                <i class="bi bi-info-circle"></i> <strong>@TempData["Message"]</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <!-- Account Summary Cards -->
+        <div class="row g-4 mb-4">
+            <!-- Total Balance Card -->
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-lift" style="background: white;">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-wallet2 text-success" style="font-size: 3rem;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Total Balance</h6>
+                        <h3 class="text-success fw-bold mb-0">
+                            ₹<span id="totalBalance">@(ViewBag.TotalBalance != null ? string.Format("{0:N2}", ViewBag.TotalBalance) : "0.00")</span>
+                        </h3>
+                        <small class="text-muted">Across all accounts</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Savings Account Card -->
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-lift" style="background: white;">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-piggy-bank text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Savings Account</h6>
+                        <h3 class="text-primary fw-bold mb-0">
+                            ₹@(ViewBag.SavingsBalance != null ? string.Format("{0:N2}", ViewBag.SavingsBalance) : "0.00")
+                        </h3>
+                        <small class="text-muted">@ViewBag.SavingsAccountId</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fixed Deposits Card -->
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-lift" style="background: white;">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-safe text-warning" style="font-size: 3rem;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Fixed Deposits</h6>
+                        <h3 class="text-warning fw-bold mb-0">
+                            ₹@(ViewBag.TotalFD != null ? string.Format("{0:N2}", ViewBag.TotalFD) : "0.00")
+                        </h3>
+                        <small class="text-muted">@(ViewBag.FDCount ?? 0) Active FD(s)</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loans Card -->
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm h-100 hover-lift" style="background: white;">
+                    <div class="card-body text-center">
+                        <div class="mb-3">
+                            <i class="bi bi-cash-coin text-danger" style="font-size: 3rem;"></i>
+                        </div>
+                        <h6 class="text-muted mb-2">Outstanding Loans</h6>
+                        <h3 class="text-danger fw-bold mb-0">
+                            ₹@(ViewBag.TotalLoanOutstanding != null ? string.Format("{0:N2}", ViewBag.TotalLoanOutstanding) : "0.00")
+                        </h3>
+                        <small class="text-muted">@(ViewBag.LoanCount ?? 0) Active Loan(s)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-4 mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm" style="background: white;">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 text-dark"><i class="bi bi-lightning"></i> Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <a href="@Url.Action("Transfer", "Customer")" class="btn btn-lg btn-outline-primary w-100 d-flex align-items-center justify-content-center" style="height: 80px;">
+                                    <div class="text-center">
+                                        <i class="bi bi-send d-block mb-1" style="font-size: 1.8rem;"></i>
+                                        <span>Send Money</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="@Url.Action("PayEMI", "Customer")" class="btn btn-lg btn-outline-warning w-100 d-flex align-items-center justify-content-center" style="height: 80px;">
+                                    <div class="text-center">
+                                        <i class="bi bi-credit-card d-block mb-1" style="font-size: 1.8rem;"></i>
+                                        <span>Pay EMI</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="@Url.Action("OpenFD", "Customer")" class="btn btn-lg btn-outline-success w-100 d-flex align-items-center justify-content-center" style="height: 80px;">
+                                    <div class="text-center">
+                                        <i class="bi bi-piggy-bank d-block mb-1" style="font-size: 1.8rem;"></i>
+                                        <span>Open FD</span>
+                                    </div>
+                                </a>
+                            </div>
+                            <div class="col-md-3">
+                                <a href="@Url.Action("Transactions", "Customer")" class="btn btn-lg btn-outline-info w-100 d-flex align-items-center justify-content-center" style="height: 80px;">
+                                    <div class="text-center">
+                                        <i class="bi bi-receipt d-block mb-1" style="font-size: 1.8rem;"></i>
+                                        <span>View Statements</span>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Accounts & Recent Transactions -->
+        <div class="row g-4">
+            <!-- My Accounts -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm h-100" style="background: white;">
+                    <div class="card-header bg-white border-0 py-3">
+                        <h5 class="mb-0 text-dark"><i class="bi bi-wallet2"></i> My Accounts</h5>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.Accounts != null && ((IEnumerable<dynamic>)ViewBag.Accounts).Any())
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var account in ViewBag.Accounts)
+                                {
+                                    var accountType = (account.AccountType ?? "").ToString();
+                                    var icon = accountType.Contains("SAVING") ? "wallet2" : accountType.Contains("FIXED") ? "safe" : "cash-coin";
+                                    var colorClass = accountType.Contains("SAVING") ? "primary" : accountType.Contains("FIXED") ? "warning" : "danger";
+                                    var balance = accountType.Contains("SAVING") && account.SavingsAccount != null ? account.SavingsAccount.Balance :
+                                                  accountType.Contains("FIXED") && account.FixedDepositAccount != null ? account.FixedDepositAccount.Amount :
+                                                  accountType.Contains("LOAN") && account.LoanAccount != null ? account.LoanAccount.LoanAmount : 0;
+                                    
+                                    <div class="list-group-item d-flex justify-content-between align-items-center border-start-0 border-end-0" style="background: transparent;">
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <i class="bi bi-@icon text-@colorClass" style="font-size: 2rem;"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1 text-dark">@accountType</h6>
+                                                <small class="text-muted">@account.AccountID</small>
+                                            </div>
+                                        </div>
+                                        <div class="text-end">
+                                            <h5 class="mb-0 text-@colorClass">₹@string.Format("{0:N2}", balance ?? 0)</h5>
+                                            <small class="text-muted">@account.Status</small>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center text-muted py-5">
+                                <i class="bi bi-inbox" style="font-size: 3rem;"></i>
+                                <p class="mt-3">No accounts found</p>
+                                <a href="@Url.Action("Dashboard", "Employee")" class="btn btn-primary">Contact Branch to Open Account</a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm h-100" style="background: white;">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 text-dark"><i class="bi bi-clock-history"></i> Recent Transactions</h5>
+                        <a href="@Url.Action("Transactions", "Customer")" class="btn btn-sm btn-outline-primary">View All</a>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.RecentTransactions != null && ((IEnumerable<dynamic>)ViewBag.RecentTransactions).Any())
+                        {
+                            <div class="list-group list-group-flush">
+                                @foreach (var tx in ((IEnumerable<dynamic>)ViewBag.RecentTransactions).Take(5))
+                                {
+                                    var isDeposit = (tx.TransactionType ?? "").ToString().ToUpper().Contains("DEPOSIT");
+                                    var icon = isDeposit ? "arrow-down-circle" : "arrow-up-circle";
+                                    var colorClass = isDeposit ? "success" : "danger";
+                                    
+                                    <div class="list-group-item border-start-0 border-end-0 px-0" style="background: transparent;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-@icon text-@colorClass me-3" style="font-size: 1.5rem;"></i>
+                                                <div>
+                                                    <div class="fw-semibold text-dark">@tx.TransactionType</div>
+                                                    <small class="text-muted">@((DateTime)tx.TransactionDate).ToString("dd MMM, hh:mm tt")</small>
+                                                </div>
+                                            </div>
+                                            <div class="text-end">
+                                                <div class="fw-bold text-@colorClass">
+                                                    @(isDeposit ? "+" : "-")₹@string.Format("{0:N2}", tx.Amount ?? 0)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text-center text-muted py-4">
+                                <i class="bi bi-receipt" style="font-size: 2.5rem;"></i>
+                                <p class="mt-2 mb-0">No recent transactions</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+    .list-group-item {
+        padding: 1rem 0;
+    }
+    .card {
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .btn {
+        border-radius: 8px;
+        font-weight: 500;
+    }
+</style>

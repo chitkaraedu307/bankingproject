@@ -1,0 +1,304 @@
+﻿using BankApp.DAL;
+using System;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace BankApp.BLL
+{
+    public class EmployeeManager
+    {
+        private readonly Repository<Employee> repo = new Repository<Employee>();
+
+        public object GetAllEmployees()
+        {
+            return repo.GetAll().OrderBy(e => e.EmployeeName);
+        }
+
+        // Updated: always create UserLogin record when adding employee
+        public string AddEmployee(string empId, string name, string password, string deptId, string pan)
+        {
+            // Normalize PAN
+            var normalizedPan = (pan ?? string.Empty).Trim().ToUpperInvariant();
+            if (string.IsNullOrEmpty(normalizedPan))
+                return "PAN is required.";
+
+            // Check existing employees
+            if (repo.GetAll().Any(e => !string.IsNullOrWhiteSpace(e.Pan) &&
+                                       string.Equals(e.Pan.Trim(), normalizedPan, StringComparison.OrdinalIgnoreCase)))
+                return "Employee with this PAN already exists.";
+
+            // Cross-entity check: customers
+            var custRepo = new Repository<Customer>();
+            if (custRepo.GetAll().Any(c => !string.IsNullOrWhiteSpace(c.Pan) &&
+                                          string.Equals(c.Pan.Trim(), normalizedPan, StringComparison.OrdinalIgnoreCase)))
+                return "A customer with this PAN already exists. Customers cannot be employees.";
+
+            // Cross-entity check: managers
+            var mgrRepo = new Repository<Manager>();
+            if (mgrRepo.GetAll().Any(m => !string.IsNullOrWhiteSpace(m.PAN) &&
+                                         string.Equals(m.PAN.Trim(), normalizedPan, StringComparison.OrdinalIgnoreCase)))
+                return "A manager with this PAN already exists. Managers cannot be employees.";
+
+            // Auto-generate EmpId if not provided
+            if (string.IsNullOrWhiteSpace(empId))
+            {
+                empId = GenerateEmployeeId();
+            }
+            else
+            {
+                empId = empId.Trim();
+            }
+
+            // Auto-generate password if not provided
+            if (string.IsNullOrWhiteSpace(password))
+            {
+                password = "Pass@123";
+            }
+            else
+            {
+                password = password.Trim();
+            }
+
+            var emp = new Employee
+            {
+                EmpId = empId,
+                EmployeeName = name?.Trim(),
+                Password = password,
+                DeptId = deptId?.Trim(),
+                Pan = normalizedPan
+            };
+
+            try
+            {
+                repo.Insert(emp);
+                repo.Save();
+
+                // ✅ ALWAYS CREATE UserLogin RECORD
+                CreateUserLoginForEmployee(emp.EmpId, emp.Password);
+
+                return $"Employee {emp.EmpId} added successfully. Default password: {emp.Password}";
+            }
+            catch (Exception ex)
+            {
+                return "Failed to add employee: " + ex.Message;
+            }
+        }
+
+        // Helper method to create UserLogin for employee
+        private void CreateUserLoginForEmployee(string empId, string password)
+        {
+            try
+            {
+                var userRepo = new Repository<UserLogin>();
+                
+                // Check if user login already exists
+                bool exists = userRepo.GetAll().Any(u => !string.IsNullOrWhiteSpace(u.UserID) &&
+                                                         u.UserID.Trim().Equals(empId, StringComparison.OrdinalIgnoreCase));
+                
+                if (!exists)
+                {
+                    var user = new UserLogin
+                    {
+                        UserID = empId,
+                        UserName = empId,           // Username same as EmpId
+                        PasswordHash = password,     // Plain text for now (should be hashed in production)
+                        Role = "EMPLOYEE",
+                        ReferenceID = empId
+                    };
+                    
+                    userRepo.Insert(user);
+                    userRepo.Save();
+                    
+                    System.Diagnostics.Debug.WriteLine($"✅ UserLogin created for Employee: {empId}");
+                }
+                else
+                {
+                    System.Diagnostics.Debug.WriteLine($"ℹ️ UserLogin already exists for Employee: {empId}");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"⚠️ Failed to create UserLogin for Employee {empId}: {ex.Message}");
+                // Don't break the main operation, just log the error
+            }
+        }
+
+        // Updated: also delete UserLogin when removing employee
+        public string RemoveEmployee(string empId, string reassignTo = null)
+        {
+            if (string.IsNullOrWhiteSpace(empId))
+                return "Invalid employee id.";
+
+            var cleanedId = empId.Trim();
+
+            try
+            {
+                // Check if employee exists
+                var emp = repo.GetById(cleanedId);
+                if (emp == null)
+                    return $"Employee {cleanedId} not found.";
+
+                // Check for accounts opened by this employee
+                var accountRepo = new Repository<Account>();
+                var accountsByEmp = accountRepo.GetAll()
+                    .Where(a => (a.OpenedBy ?? string.Empty).Trim().Equals(cleanedId, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+
+                if (accountsByEmp.Any())
+                {
+                    if (string.IsNullOrWhiteSpace(reassignTo))
+                    {
+                        return $"Cannot remove employee {cleanedId}: {accountsByEmp.Count} account(s) are linked. Provide a reassign target.";
+                    }
+
+                    // Reassign accounts to another employee
+                    var reassignTrim = reassignTo.Trim();
+                    var targetEmp = repo.GetById(reassignTrim);
+                    if (targetEmp == null)
+                    {
+                        return $"Reassign target {reassignTrim} not found.";
+                    }
+
+                    foreach (var acc in accountsByEmp)
+                    {
+                        acc.OpenedBy = reassignTrim;
+                    }
+                    accountRepo.Save();
+                }
+
+                // ✅ DELETE UserLogin RECORD
+                DeleteUserLoginForEmployee(cleanedId);
+
+                // Delete the employee
+                repo.Delete(cleanedId);
+                repo.Save();
+
+                var msg = $"Employee {cleanedId} removed successfully.";
+                if (accountsByEmp.Any())
+                {
+                    msg += $" {accountsByEmp.Count} account(s) reassigned to {reassignTo}.";
+                }
+
+                return msg;
+            }
+            catch (Exception ex)
+            {
+                return $"Failed to remove employee: {ex.Message}";
+            }
+        }
+
+        // Helper method to delete UserLogin for employee
+        private void DeleteUserLoginForEmployee(string empId)
+        {
+            try
+            {
+                var userRepo = new Repository<UserLogin>();
+                var user = userRepo.GetAll().FirstOrDefault(u => 
+                    (u.ReferenceID ?? string.Empty).Trim().Equals(empId, StringComparison.OrdinalIgnoreCase) &&
+                    (u.Role ?? string.Empty).Trim().Equals("EMPLOYEE", StringComparison.OrdinalIgnoreCase));
+                
+                if (user != null)
+                {
+                    userRepo.Delete(user.UserID);
+                    userRepo.Save();
+                    System.Diagnostics.Debug.WriteLine($"✅ UserLogin deleted for Employee: {empId}");
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"⚠️ Failed to delete UserLogin for Employee {empId}: {ex.Message}");
+                // Don't break the main operation
+            }
+        }
+
+        private string GenerateEmployeeId()
+        {
+            var allIds = repo.GetAll().Select(e => (e.EmpId ?? string.Empty).Trim());
+
+            int max = 0;
+            var rxEmp = new Regex(@"EMP\s*(\d+)", RegexOptions.IgnoreCase);
+            var rxAnyDigits = new Regex(@"\d+");
+
+            foreach (var raw in allIds)
+            {
+                if (string.IsNullOrWhiteSpace(raw)) continue;
+
+                var m = rxEmp.Match(raw);
+                if (m.Success && int.TryParse(m.Groups[1].Value, out int valEmp))
+                {
+                    if (valEmp > max) max = valEmp;
+                    continue;
+                }
+
+                var matches = rxAnyDigits.Matches(raw);
+                if (matches.Count > 0)
+                {
+                    var last = matches[matches.Count - 1].Value;
+                    if (int.TryParse(last, out int valAny) && valAny > max)
+                        max = valAny;
+                }
+            }
+
+            int next = max + 1;
+            return "EMP" + next.ToString("0000");
+        }
+
+        // ✅ NEW: Method to sync existing employees to UserLogin table
+        public string SyncEmployeesToUserLogin()
+        {
+            try
+            {
+                var userRepo = new Repository<UserLogin>();
+                var allEmployees = repo.GetAll().ToList();
+                int created = 0;
+                int skipped = 0;
+
+                foreach (var emp in allEmployees)
+                {
+                    if (string.IsNullOrWhiteSpace(emp.EmpId))
+                    {
+                        skipped++;
+                        continue;
+                    }
+
+                    var empIdTrim = emp.EmpId.Trim();
+                    
+                    // Check if UserLogin already exists
+                    bool exists = userRepo.GetAll().Any(u => 
+                        !string.IsNullOrWhiteSpace(u.UserID) &&
+                        u.UserID.Trim().Equals(empIdTrim, StringComparison.OrdinalIgnoreCase));
+
+                    if (!exists)
+                    {
+                        var user = new UserLogin
+                        {
+                            UserID = empIdTrim,
+                            UserName = empIdTrim,
+                            PasswordHash = emp.Password ?? "Pass@123",
+                            Role = "EMPLOYEE",
+                            ReferenceID = empIdTrim
+                        };
+
+                        userRepo.Insert(user);
+                        created++;
+                    }
+                    else
+                    {
+                        skipped++;
+                    }
+                }
+
+                if (created > 0)
+                {
+                    userRepo.Save();
+                }
+
+                return $"Sync complete: {created} UserLogin record(s) created, {skipped} already existed or skipped.";
+            }
+            catch (Exception ex)
+            {
+                return $"Sync failed: {ex.Message}";
+            }
+        }
+    }
+}

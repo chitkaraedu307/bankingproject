@@ -1,0 +1,107 @@
+﻿
+using BankApp.BLL;
+using BankApp.DAL;
+using System;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace BankApp.UI.Views.Customer
+{
+    public class LoginController : Controller
+    {
+        private readonly LoginManager loginManager = new LoginManager();
+
+        public ActionResult Index()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Index(string username, string password)
+        {
+            var user = loginManager.ValidateUser(username, password);
+
+            if (user != null)
+            {
+                // ✅ Store in session
+                Session["UserName"] = user.UserName;
+                Session["Role"] = user.Role;
+                Session["ReferenceID"] = user.ReferenceID;
+
+                // ✅ Redirect based on Role
+                switch (user.Role.ToUpper())
+                {
+                    case "CUSTOMER":
+                        return RedirectToAction("Dashboard", "Customer");
+                    case "EMPLOYEE":
+                        return RedirectToAction("Dashboard", "Employee");
+                    case "MANAGER":
+                        return RedirectToAction("Dashboard", "Manager");
+                }
+            }
+
+            ViewBag.Error = "Invalid username or password";
+            return View();
+        }
+
+        public ActionResult Logout()
+        {
+            Session.Clear();
+            return RedirectToAction("Index");
+        }
+
+        // GET: Reset password form
+        [HttpGet]
+        public ActionResult ResetPassword()
+        {
+            return View();
+        }
+
+        // POST: Reset password (simple flow: user provides username + new password)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ResetPassword(string username, string newPassword, string confirmPassword)
+        {
+            if (string.IsNullOrWhiteSpace(username))
+            {
+                ModelState.AddModelError("", "Username is required.");
+                return View();
+            }
+
+            if (string.IsNullOrWhiteSpace(newPassword) || string.IsNullOrWhiteSpace(confirmPassword))
+            {
+                ModelState.AddModelError("", "Please enter and confirm the new password.");
+                return View();
+            }
+
+            if (!newPassword.Equals(confirmPassword))
+            {
+                ModelState.AddModelError("", "Passwords do not match.");
+                return View();
+            }
+
+            var userRepo = new Repository<UserLogin>();
+            var user = userRepo.GetAll()
+                .FirstOrDefault(u => !string.IsNullOrWhiteSpace(u.UserName) &&
+                                     u.UserName.Trim().Equals(username.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if (user == null)
+            {
+                ModelState.AddModelError("", "User not found.");
+                return View();
+            }
+
+            // NOTE: Passwords are stored in PasswordHash field in this project.
+            // This example writes the plain password to that field (consistent with existing project).
+            user.PasswordHash = newPassword.Trim();
+
+            // Persist changes
+            userRepo.Save();
+
+            TempData["Message"] = "Password updated successfully. Please login with your new password.";
+            return RedirectToAction("Index");
+        }
+    }
+}

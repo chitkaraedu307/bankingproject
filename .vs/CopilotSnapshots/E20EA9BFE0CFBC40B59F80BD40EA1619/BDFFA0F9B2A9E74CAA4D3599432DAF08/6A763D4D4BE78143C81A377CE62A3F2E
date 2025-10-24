@@ -1,0 +1,83 @@
+﻿using BankApp.BLL;
+using System;
+using System.Web.Mvc;
+
+namespace BankApp.UI.Controllers
+{
+    public class LoginController : Controller
+    {
+        private readonly LoginManager loginManager = new LoginManager();
+
+        // GET: /Login or /Login/Index
+        public ActionResult Index()
+        {
+            // If user is already logged in, redirect to appropriate dashboard
+            if (Session["Role"] != null)
+            {
+                string role = Session["Role"].ToString();
+
+                if (role == "MANAGER")
+                    return RedirectToAction("Dashboard", "Manager");
+                else if (role == "EMPLOYEE")
+                    return RedirectToAction("Dashboard", "Employee");
+                else if (role == "CUSTOMER")
+                    return RedirectToAction("Dashboard", "Customer");
+            }
+
+            return View();
+        }
+
+        // POST: /Login/Index
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Index(string username, string password)
+        {
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+            {
+                ViewBag.Message = "Username and password are required.";
+                return View();
+            }
+
+            var user = loginManager.ValidateUser(username.Trim(), password);
+
+            if (user != null)
+            {
+                // Set session variables
+                Session["UserName"] = user.UserName;
+                Session["Role"] = user.Role;
+                Session["ReferenceID"] = user.ReferenceID;
+
+                // Redirect based on role
+                string role = (user.Role ?? "").ToUpper();
+
+                if (role == "MANAGER")
+                    return RedirectToAction("Dashboard", "Manager");
+                else if (role == "EMPLOYEE")
+                    return RedirectToAction("Dashboard", "Employee");
+                else if (role == "CUSTOMER")
+                    return RedirectToAction("Dashboard", "Customer");
+                else
+                {
+                    ViewBag.Message = "Invalid role assigned to user.";
+                    return View();
+                }
+            }
+            else
+            {
+                ViewBag.Message = "Invalid username or password.";
+                return View();
+            }
+        }
+
+        // GET: /Login/Logout
+        public ActionResult Logout()
+        {
+            // Clear session
+            Session.Clear();
+            Session.Abandon();
+
+            // Redirect to login page
+            return RedirectToAction("Index");
+        }
+    }
+}

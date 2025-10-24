@@ -1,0 +1,9 @@
+﻿@{
+    ViewBag.Title = "Customer Dashboard";
+}
+<div class="container py-5 text-center">
+    <h2 class="mb-4">Welcome, @ViewBag.User 👋</h2>
+    <p>Manage your customer data here.</p>
+    <a href="@Url.Action("List", "Customer")" class="btn btn-primary">Go to Customer List</a>
+    <a href="/Login/Logout" class="btn btn-danger">Logout</a>
+</div>
