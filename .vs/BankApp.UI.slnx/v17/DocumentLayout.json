@@ -3,7 +3,31 @@
   "WorkspaceRootPath": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.bll\\customermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\transactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\transactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\openaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\openaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\depositwithdraw.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\depositwithdraw.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\accountclose.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\accountclose.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\customer\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\customer\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|c:\\users\\kapil.x1\\downloads\\bankingproject-main\\bankingproject-main\\bankapp.bll\\customermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|solutionrelative:bankapp.bll\\customermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -27,7 +51,7 @@
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\controllers\\customercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|c:\\users\\kapil.x1\\downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\customer\\openfd.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\customer\\openfd.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\customer\\openfd.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
@@ -49,10 +73,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\customer\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\customer\\profile.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\customer\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\customer\\add.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -79,10 +99,6 @@
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\customer\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\login\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -99,10 +115,6 @@
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\controllers\\employeecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\openaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\openaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.bll\\accountmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|solutionrelative:bankapp.bll\\accountmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -113,10 +125,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\controllers\\managercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\controllers\\managercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\accountclose.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\accountclose.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.bll\\usermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -133,14 +141,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\manager\\addemployee.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\manager\\addemployee.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\depositwithdraw.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\depositwithdraw.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\employee\\transactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|solutionrelative:bankapp.ui\\views\\employee\\transactions.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{4255BD4E-724B-4E0D-B249-89F5F9D9C1C9}|BankApp.UI\\BankApp.UI.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.ui\\views\\manager\\addcustomer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -387,10 +387,6 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MANAGER_EMPLOYEE_SYNC_SOLUTION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\ManagerEmployeeSync.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Database_Scripts\\ManagerEmployeeSync.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\MANAGER_SHOWS_AS_EMPLOYEE_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MANAGER_SHOWS_AS_EMPLOYEE_FIX.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
     },
@@ -399,15 +395,11 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Database_Scripts\\QUICK_FIX_ManagerSync.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\QUICK_FIX_ManagerSync.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Database_Scripts\\QUICK_FIX_ManagerSync.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\MANAGER_RAVI_ISSUE_SOLUTION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:MANAGER_RAVI_ISSUE_SOLUTION.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|c:\\users\\kapil.x1\\downloads\\bankingproject-main\\bankingproject-main\\bankapp.bll\\bankrules.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\bankapp.bll\\bankrules.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7A928D31-1E04-42AA-B7D9-8F012E168468}|BankApp.BLL\\BankApp.BLL.csproj|solutionrelative:bankapp.bll\\bankrules.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -446,7 +438,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -458,72 +450,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 108,
-              "Title": "EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
-              "RelativeDocumentMoniker": "EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
-              "RelativeToolTip": "EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T13:15:05.188Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 105,
-              "Title": "LOAN_VALIDATION_QUICK_REFERENCE.md",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_QUICK_REFERENCE.md",
-              "RelativeDocumentMoniker": "LOAN_VALIDATION_QUICK_REFERENCE.md",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_QUICK_REFERENCE.md",
-              "RelativeToolTip": "LOAN_VALIDATION_QUICK_REFERENCE.md",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T12:28:46.719Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 104,
-              "Title": "LOAN_VALIDATION_RULES_COMPLETE.md",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_RULES_COMPLETE.md",
-              "RelativeDocumentMoniker": "LOAN_VALIDATION_RULES_COMPLETE.md",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_RULES_COMPLETE.md",
-              "RelativeToolTip": "LOAN_VALIDATION_RULES_COMPLETE.md",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQBAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T12:28:11.014Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "OpenFD.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
-              "ViewState": "AgIAAJMAAAAAAAAAAAAQwB0BAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T15:34:23.909Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AccountCloseViewModel.cs",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Models\\AccountCloseViewModel.cs",
-              "RelativeDocumentMoniker": "BankApp.UI\\Models\\AccountCloseViewModel.cs",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Models\\AccountCloseViewModel.cs",
-              "RelativeToolTip": "BankApp.UI\\Models\\AccountCloseViewModel.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAxwA8AAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T12:38:21.657Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
               "Title": "CustomerManager.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.BLL\\CustomerManager.cs",
               "RelativeDocumentMoniker": "BankApp.BLL\\CustomerManager.cs",
@@ -536,7 +463,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 107,
+              "DocumentIndex": 105,
               "Title": "EMI_PAYMENT_TIME_DISPLAY_FIX.md",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\EMI_PAYMENT_TIME_DISPLAY_FIX.md",
               "RelativeDocumentMoniker": "EMI_PAYMENT_TIME_DISPLAY_FIX.md",
@@ -544,12 +471,149 @@
               "RelativeToolTip": "EMI_PAYMENT_TIME_DISPLAY_FIX.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABYBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T13:05:10.065Z",
+              "WhenOpened": "2025-10-24T13:05:10.065Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Add.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Add.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Add.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Add.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Customer\\Add.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAAABgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T04:14:19.066Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AccountClose.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
+              "ViewState": "AgIAAHIAAAAAAAAAAAAAAHIAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T04:47:13.186Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T06:17:16.587Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DepositWithdraw.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAAAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T06:14:34.131Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "OpenAccount.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAAAOoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T06:29:09.222Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Transactions.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Transactions.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\Transactions.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Transactions.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\Transactions.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T06:13:17.679Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AccountCloseViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Models\\AccountCloseViewModel.cs",
+              "RelativeDocumentMoniker": "BankApp.UI\\Models\\AccountCloseViewModel.cs",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Models\\AccountCloseViewModel.cs",
+              "RelativeToolTip": "BankApp.UI\\Models\\AccountCloseViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwA8AAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T12:38:21.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "OpenFD.cshtml",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
+              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
+              "RelativeToolTip": "BankApp.UI\\Views\\Customer\\OpenFD.cshtml",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAQwB0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-22T15:34:23.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 102,
+              "Title": "LOAN_VALIDATION_RULES_COMPLETE.md",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_RULES_COMPLETE.md",
+              "RelativeDocumentMoniker": "LOAN_VALIDATION_RULES_COMPLETE.md",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_RULES_COMPLETE.md",
+              "RelativeToolTip": "LOAN_VALIDATION_RULES_COMPLETE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-24T12:28:11.014Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 103,
+              "Title": "LOAN_VALIDATION_QUICK_REFERENCE.md",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_QUICK_REFERENCE.md",
+              "RelativeDocumentMoniker": "LOAN_VALIDATION_QUICK_REFERENCE.md",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\LOAN_VALIDATION_QUICK_REFERENCE.md",
+              "RelativeToolTip": "LOAN_VALIDATION_QUICK_REFERENCE.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAKkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-24T12:28:46.719Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 106,
+              "Title": "EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
+              "RelativeDocumentMoniker": "EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
+              "RelativeToolTip": "EMI_DATE_DISPLAY_TROUBLESHOOTING.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-10-24T13:15:05.188Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 104,
               "Title": "BANKING_PRODUCTS_VALIDATION_COMPLETE.md",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BANKING_PRODUCTS_VALIDATION_COMPLETE.md",
               "RelativeDocumentMoniker": "BANKING_PRODUCTS_VALIDATION_COMPLETE.md",
@@ -557,12 +621,11 @@
               "RelativeToolTip": "BANKING_PRODUCTS_VALIDATION_COMPLETE.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAFABAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T12:29:52.317Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T12:29:52.317Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 11,
               "Title": "CustomerController.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Controllers\\CustomerController.cs",
               "RelativeDocumentMoniker": "BankApp.UI\\Controllers\\CustomerController.cs",
@@ -570,12 +633,11 @@
               "RelativeToolTip": "BankApp.UI\\Controllers\\CustomerController.cs",
               "ViewState": "AgIAAHUDAAAAAAAAAAAjwIcDAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T04:07:09.569Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T04:07:09.569Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 10,
               "Title": "OpenAccount.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Manager\\OpenAccount.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Manager\\OpenAccount.cshtml",
@@ -583,12 +645,11 @@
               "RelativeToolTip": "BankApp.UI\\Views\\Manager\\OpenAccount.cshtml",
               "ViewState": "AgIAAN8AAAAAAAAAAAAQwO8AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-21T10:42:23.19Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T10:42:23.19Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 9,
               "Title": "Dashboard.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Dashboard.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Dashboard.cshtml",
@@ -596,12 +657,11 @@
               "RelativeToolTip": "BankApp.UI\\Views\\Customer\\Dashboard.cshtml",
               "ViewState": "AgIAAMkAAAAAAAAAAAAAAJ8AAAB6AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T04:14:19.554Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-22T04:14:19.554Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 7,
               "Title": "EmployeeManager.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.BLL\\EmployeeManager.cs",
               "RelativeDocumentMoniker": "BankApp.BLL\\EmployeeManager.cs",
@@ -609,12 +669,11 @@
               "RelativeToolTip": "BankApp.BLL\\EmployeeManager.cs",
               "ViewState": "AgIAADQAAAAAAAAAAAAgwEcAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T05:04:54.436Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T05:04:54.436Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 103,
+              "DocumentIndex": 101,
               "Title": "FD_INTEREST_RATES_QUICK_REFERENCE.md",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\FD_INTEREST_RATES_QUICK_REFERENCE.md",
               "RelativeDocumentMoniker": "FD_INTEREST_RATES_QUICK_REFERENCE.md",
@@ -622,12 +681,11 @@
               "RelativeToolTip": "FD_INTEREST_RATES_QUICK_REFERENCE.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T11:45:37.295Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T11:45:37.295Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 21,
               "Title": "Transactions.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Transactions.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Transactions.cshtml",
@@ -639,7 +697,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 15,
               "Title": "Transfer.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Transfer.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Transfer.cshtml",
@@ -651,19 +709,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Dashboard.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\Dashboard.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T06:17:16.587Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 102,
+              "DocumentIndex": 100,
               "Title": "FD_INTEREST_RATES_COMPLETE_IMPLEMENTATION.md",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\FD_INTEREST_RATES_COMPLETE_IMPLEMENTATION.md",
               "RelativeDocumentMoniker": "FD_INTEREST_RATES_COMPLETE_IMPLEMENTATION.md",
@@ -671,12 +717,11 @@
               "RelativeToolTip": "FD_INTEREST_RATES_COMPLETE_IMPLEMENTATION.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAMQBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T11:41:53.788Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T11:41:53.788Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 101,
+              "DocumentIndex": 99,
               "Title": "BankRules.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.BLL\\BankRules.cs",
               "RelativeDocumentMoniker": "BankApp.BLL\\BankRules.cs",
@@ -684,12 +729,11 @@
               "RelativeToolTip": "BankApp.BLL\\BankRules.cs",
               "ViewState": "AgIAAFwAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-24T11:37:40.649Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T11:37:40.649Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 97,
+              "DocumentIndex": 96,
               "Title": "MANAGER_SHOWS_AS_EMPLOYEE_FIX.md",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\MANAGER_SHOWS_AS_EMPLOYEE_FIX.md",
               "RelativeDocumentMoniker": "MANAGER_SHOWS_AS_EMPLOYEE_FIX.md",
@@ -697,23 +741,22 @@
               "RelativeToolTip": "MANAGER_SHOWS_AS_EMPLOYEE_FIX.md",
               "ViewState": "AgIAAOUAAAAAAAAAAABRwOgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T10:24:04.275Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:24:04.275Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 97,
+              "Title": "QUICK_FIX_ManagerSync.sql",
+              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\QUICK_FIX_ManagerSync.sql",
+              "RelativeDocumentMoniker": "Database_Scripts\\QUICK_FIX_ManagerSync.sql",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\QUICK_FIX_ManagerSync.sql",
+              "RelativeToolTip": "Database_Scripts\\QUICK_FIX_ManagerSync.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-10-24T10:34:32.126Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 98,
-              "Title": "QUICK_FIX_ManagerSync.sql ",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\QUICK_FIX_ManagerSync.sql",
-              "RelativeDocumentMoniker": "Database_Scripts\\QUICK_FIX_ManagerSync.sql",
-              "ToolTip": "QUICK_FIX_ManagerSync.sql ",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-10-24T10:34:32.126Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 100,
               "Title": "MANAGER_RAVI_ISSUE_SOLUTION.md",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\MANAGER_RAVI_ISSUE_SOLUTION.md",
               "RelativeDocumentMoniker": "MANAGER_RAVI_ISSUE_SOLUTION.md",
@@ -721,8 +764,7 @@
               "RelativeToolTip": "MANAGER_RAVI_ISSUE_SOLUTION.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAKMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T10:35:08.028Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:35:08.028Z"
             },
             {
               "$type": "Document",
@@ -758,19 +800,18 @@
               "RelativeToolTip": "MANAGER_EMPLOYEE_SYNC_SOLUTION.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAALMBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T10:21:49.932Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:21:49.932Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "ManagerEmployeeSync.sql ",
+              "DocumentIndex": 13,
+              "Title": "ManagerEmployeeSync.sql",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\ManagerEmployeeSync.sql",
               "RelativeDocumentMoniker": "Database_Scripts\\ManagerEmployeeSync.sql",
-              "ToolTip": "ManagerEmployeeSync.sql ",
+              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\Database_Scripts\\ManagerEmployeeSync.sql",
+              "RelativeToolTip": "Database_Scripts\\ManagerEmployeeSync.sql",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
-              "WhenOpened": "2025-10-24T10:23:07.705Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:23:07.705Z"
             },
             {
               "$type": "Document",
@@ -782,8 +823,7 @@
               "RelativeToolTip": "MANAGER_AUTO_ROLE_ASSIGNMENT.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T10:12:35.921Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:12:35.921Z"
             },
             {
               "$type": "Document",
@@ -795,8 +835,7 @@
               "RelativeToolTip": "MANAGER_OPENACCOUNT_FK_FIX.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T10:16:57.883Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:16:57.883Z"
             },
             {
               "$type": "Document",
@@ -820,8 +859,7 @@
               "RelativeToolTip": "SAVINGS_ACCOUNT_VALIDATION_FOR_FD_LOAN.md",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAJEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2025-10-24T10:00:33.158Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-24T10:00:33.158Z"
             },
             {
               "$type": "Document",
@@ -837,7 +875,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 14,
               "Title": "Accounts.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Accounts.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Accounts.cshtml",
@@ -846,18 +884,6 @@
               "ViewState": "AgIAACcAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-10-22T15:35:47.505Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Add.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Add.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Add.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Add.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Customer\\Add.cshtml",
-              "ViewState": "AgIAAFIAAAAAAAAAAAAAAFIAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T04:14:19.066Z"
             },
             {
               "$type": "Document",
@@ -909,7 +935,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 20,
               "Title": "_CustomerNav.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Shared\\_CustomerNav.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Shared\\_CustomerNav.cshtml",
@@ -933,7 +959,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 16,
               "Title": "PayEMI.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\PayEMI.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\PayEMI.cshtml",
@@ -941,8 +967,7 @@
               "RelativeToolTip": "BankApp.UI\\Views\\Customer\\PayEMI.cshtml",
               "ViewState": "AgIAAOgAAAAAAAAAAEB1wPsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T15:33:35.503Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-22T15:33:35.503Z"
             },
             {
               "$type": "Document",
@@ -958,7 +983,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 22,
               "Title": "LoginController.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Controllers\\LoginController.cs",
               "RelativeDocumentMoniker": "BankApp.UI\\Controllers\\LoginController.cs",
@@ -970,7 +995,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 19,
               "Title": "Dashboard.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Manager\\Dashboard.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Manager\\Dashboard.cshtml",
@@ -982,7 +1007,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 17,
               "Title": "Profile.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Profile.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Profile.cshtml",
@@ -994,7 +1019,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 18,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Shared\\_Layout.cshtml",
@@ -1054,7 +1079,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 23,
               "Title": "Edit.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Customer\\Edit.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Customer\\Edit.cshtml",
@@ -1090,7 +1115,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 24,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Login\\Index.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Login\\Index.cshtml",
@@ -1138,7 +1163,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 25,
               "Title": "Repository.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.DAL\\Repository.cs",
               "RelativeDocumentMoniker": "BankApp.DAL\\Repository.cs",
@@ -1258,7 +1283,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 26,
               "Title": "DepositWithdraw.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Manager\\DepositWithdraw.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Manager\\DepositWithdraw.cshtml",
@@ -1486,7 +1511,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "AccountManager.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.BLL\\AccountManager.cs",
               "RelativeDocumentMoniker": "BankApp.BLL\\AccountManager.cs",
@@ -1494,25 +1519,11 @@
               "RelativeToolTip": "BankApp.BLL\\AccountManager.cs",
               "ViewState": "AgIAAMMBAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T04:59:58.238Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T04:59:58.238Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "OpenAccount.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\OpenAccount.cshtml",
-              "ViewState": "AgIAAOIAAAAAAAAAACBjwOoAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T06:29:09.222Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 27,
               "Title": "EmployeeController.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Controllers\\EmployeeController.cs",
               "RelativeDocumentMoniker": "BankApp.UI\\Controllers\\EmployeeController.cs",
@@ -1548,7 +1559,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "ManageAccounts.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Manager\\ManageAccounts.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Manager\\ManageAccounts.cshtml",
@@ -1584,7 +1595,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "ManagerController.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Controllers\\ManagerController.cs",
               "RelativeDocumentMoniker": "BankApp.UI\\Controllers\\ManagerController.cs",
@@ -1592,32 +1603,7 @@
               "RelativeToolTip": "BankApp.UI\\Controllers\\ManagerController.cs",
               "ViewState": "AgIAAOIBAAAAAAAAAABhwOkBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T06:22:23.459Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "DepositWithdraw.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\DepositWithdraw.cshtml",
-              "ViewState": "AgIAACUAAAAAAAAAACBjwAAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T06:14:34.131Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "AccountClose.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\AccountClose.cshtml",
-              "ViewState": "AgIAAHEAAAAAAAAAAABBwHIAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T04:47:13.186Z"
+              "WhenOpened": "2025-10-21T06:22:23.459Z"
             },
             {
               "$type": "Document",
@@ -1633,7 +1619,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 32,
               "Title": "Add.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Manager\\Add.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Manager\\Add.cshtml",
@@ -1645,19 +1631,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "Transactions.cshtml",
-              "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Transactions.cshtml",
-              "RelativeDocumentMoniker": "BankApp.UI\\Views\\Employee\\Transactions.cshtml",
-              "ToolTip": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Employee\\Transactions.cshtml",
-              "RelativeToolTip": "BankApp.UI\\Views\\Employee\\Transactions.cshtml",
-              "ViewState": "AgIAAC4AAAAAAAAAAIBZwDMAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-10-22T06:13:17.679Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 31,
               "Title": "UserManager.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.BLL\\UserManager.cs",
               "RelativeDocumentMoniker": "BankApp.BLL\\UserManager.cs",
@@ -1669,7 +1643,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 34,
               "Title": "AddEmployee.cshtml",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.UI\\Views\\Manager\\AddEmployee.cshtml",
               "RelativeDocumentMoniker": "BankApp.UI\\Views\\Manager\\AddEmployee.cshtml",
@@ -1717,7 +1691,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 33,
               "Title": "LoginManager.cs",
               "DocumentMoniker": "C:\\Users\\kapil.x1\\Downloads\\bankingproject-main\\bankingproject-main\\BankApp.BLL\\LoginManager.cs",
               "RelativeDocumentMoniker": "BankApp.BLL\\LoginManager.cs",
